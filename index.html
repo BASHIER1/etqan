@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المنصة الموحدة لأدلة وشواهد الاعتماد المدرسي — الهيئة الملكية بالجبيل</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    --brand-950: #082925;
+    --brand-900: #0F3D37;
+    --brand-800: #0F4C45;
+    --brand-700: #136F63;
+    --brand-600: #1A8B7C;
+    --brand-100: #E3F3F0;
+    --brand-50: #F2F9F8;
+    --gold-600: #A97926;
+    --gold-500: #C8963E;
+    --gold-400: #D9A74A;
+    --gold-100: #FCF4E4;
+    --ink: #172321;
+    --muted: #5B6E6B;
+    --line: #DCE6E3;
+    --surface: #F4F7F6;
+  }
+
+  * {
+    font-family: 'Calibri', 'Segoe UI', Tahoma, Arial, sans-serif !important;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: #ECF1EF; }
+  ::-webkit-scrollbar-thumb { background: #B8CBC6; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8CA9A2; }
+
+  .sidebar-grad {
+    background: linear-gradient(180deg, #082925 0%, #0F4C45 55%, #12584F 100%);
+  }
+
+  .hero-grad {
+    background: linear-gradient(135deg, #0B3530 0%, #136F63 60%, #0F4C45 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grad::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 12% 20%, rgba(217,167,74,0.18) 0%, transparent 40%),
+                      radial-gradient(circle at 88% 80%, rgba(255,255,255,0.08) 0%, transparent 42%);
+    pointer-events: none;
+  }
+
+  .gold-border-top { border-top: 3px solid var(--gold-500); }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 76, 69, 0.04);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(15, 76, 69, 0.10);
+    border-color: #B4CEC8;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9.5px 13px;
+    border-radius: 10px;
+    color: rgba(255,255,255,0.84);
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .16s ease;
+    text-align: right;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+  .nav-btn.active {
+    background: linear-gradient(90deg, rgba(217,167,74,0.22), rgba(217,167,74,0.08));
+    color: #FFF7E4;
+    border-color: rgba(217,167,74,0.45);
+    box-shadow: inset -3px 0 0 #D9A74A;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0F4C45, #136F63);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all .16s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 4px 12px rgba(15,76,69,0.25); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #B8862E, #D9A74A);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all .16s ease;
+  }
+  .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 4px 12px rgba(200,150,62,0.32); }
+
+  .btn-soft {
+    background: #F1F6F4;
+    color: #0F4C45;
+    border: 1px solid #D1E0DC;
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all .16s ease;
+  }
+  .btn-soft:hover { background: #E3F0EC; border-color: #9FBDB6; }
+
+  .input-field {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #CDDCD8;
+    border-radius: 9px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    outline: none;
+  }
+  .input-field:focus {
+    border-color: #136F63;
+    box-shadow: 0 0 0 3px rgba(19, 111, 99, 0.14);
+  }
+  .input-field:disabled, .input-field[readonly] {
+    background: #F3F6F5;
+    color: #465B57;
+    cursor: not-allowed;
+  }
+
+  .tab-chip {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid #D1E0DC;
+    background: #fff;
+    color: #465B57;
+    transition: all .15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-chip.active {
+    background: #0F4C45;
+    color: #fff;
+    border-color: #0F4C45;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 30, 27, 0.56);
+    backdrop-filter: blur(3px);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-panel {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 1020px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(8, 30, 27, 0.35);
+    border: 1px solid #D5E2DE;
+  }
+
+  .toast-wrap {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast-item {
+    pointer-events: auto;
+    background: #0F3D37;
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    border-right: 4px solid #D9A74A;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideIn .22s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Read-Only / Evaluator View Mode */
+  body.readonly-mode .edit-only { display: none !important; }
+  body.presentation-mode #sidebar,
+  body.presentation-mode #mobile-topbar,
+  body.presentation-mode .hide-in-present { display: none !important; }
+  body.presentation-mode #main-content { margin-right: 0 !important; padding: 20px !important; }
+
+  /* Credit Footer */
+  .credit-footer {
+    background: linear-gradient(90deg, #082925, #0F4C45, #082925);
+    color: #F4F7F6;
+    border-top: 2px solid #D9A74A;
+  }
+
+  /* Print PDF styling */
+  #print-report-container { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    body { background: #fff !important; color: #000 !important; }
+    #app-shell, .modal-backdrop, .toast-wrap { display: none !important; }
+    #print-report-container { display: block !important; width: 100%; }
+    .print-page-break { page-break-before: always; }
+    .print-avoid-break { page-break-inside: avoid; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #C6D5D1; padding: 6px 8px; font-size: 11pt; }
+    th { background: #0F4C45 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 99px;
+    background: #DCE6E3;
+    outline: none;
+  }
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #0F4C45;
+    border: 2px solid #D9A74A;
+    cursor: pointer;
+  }
+  .drop-zone {
+    border: 2px dashed #9EBDB6;
+    border-radius: 14px;
+    background: #F6FAF9;
+    transition: all .18s ease;
+  }
+  .drop-zone.dragover {
+    border-color: #C8963E;
+    background: #FCF7EC;
+  }
+</style>
+</head>
+<body>
+
+<div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Mobile Topbar -->
+  <header id="mobile-topbar" class="lg:hidden sticky top-0 z-40 sidebar-grad text-white px-4 py-3 flex items-center justify-between shadow-md">
+    <div class="flex items-center gap-2.5">
+      <button id="btn-mobile-menu" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20" aria-label="القائمة">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div>
+        <div class="font-bold text-sm leading-tight" id="mobile-school-name">المنصة الموحدة للاعتماد المدرسي</div>
+        <div class="text-[11px] text-amber-300/90" id="mobile-mode-label">52 مؤشراً للاعتماد المدرسي</div>
+      </div>
+    </div>
+    <button onclick="switchView('share')" class="text-xs font-bold bg-amber-500/20 border border-amber-400/40 text-amber-100 px-3 py-1.5 rounded-lg flex items-center gap-1">
+      <i data-lucide="share-2" class="w-3.5 h-3.5"></i> روابط
+    </button>
+  </header>
+
+  <!-- Sidebar Overlay on Mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/45 z-40 hidden lg:hidden"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar-grad text-white w-72 shrink-0 fixed lg:sticky top-0 right-0 h-screen z-50 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-xl">
+    <!-- Brand & School Logo -->
+    <div class="p-5 border-b border-white/10">
+      <div class="flex items-center justify-between lg:justify-start gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="sidebar-logo-box" class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center shrink-0 overflow-hidden">
+            <i data-lucide="award" class="w-6 h-6 text-amber-300"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-bold text-[15px] leading-snug truncate">منصة الاعتماد المدرسي</h1>
+            <p class="text-[11.5px] text-emerald-100/75 truncate" id="sidebar-school-label">منصة الاعتماد المدرسي</p>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="lg:hidden p-1.5 rounded-lg bg-white/10 hover:bg-white/20">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <!-- Active Workspace Pill -->
+      <div class="mt-2.5 px-2.5 py-1 rounded-lg bg-black/25 border border-white/10 flex items-center justify-between text-[11px]">
+        <span class="text-emerald-100/75">مساحة العمل:</span>
+        <span class="font-bold text-amber-300 truncate max-w-[140px]" id="sidebar-workspace-label">الرئيسية</span>
+      </div>
+      <!-- School Type Switcher (حكومية 49 / أهلية 52) -->
+      <div class="mt-2.5 edit-only">
+        <div class="text-[10.5px] text-emerald-100/80 mb-1 font-bold">نوع المدرسة:</div>
+        <div class="grid grid-cols-2 gap-1 bg-black/25 p-1 rounded-lg border border-white/10">
+          <button id="btn-type-public" onclick="setSchoolType('حكومية')" class="py-1 rounded-md text-[11.5px] font-bold transition">حكومية (49)</button>
+          <button id="btn-type-private" onclick="setSchoolType('أهلية')" class="py-1 rounded-md text-[11.5px] font-bold transition">أهلية (52)</button>
+        </div>
+      </div>
+      <!-- Quick readiness bar -->
+      <div class="mt-3 bg-black/20 rounded-xl p-3 border border-white/10">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-emerald-100/85">نسبة الجاهزية العامة</span>
+          <span class="font-bold text-amber-300" id="sidebar-readiness-pct">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+          <div id="sidebar-readiness-bar" class="h-full rounded-full bg-gradient-to-l from-amber-300 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-emerald-100/70 mt-1.5">
+          <span id="sidebar-complete-count">0 من 52 مؤشراً مكتمل</span>
+          <span id="sidebar-year-label">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+        <span>لوحة القيادة التنفيذية</span>
+      </button>
+      <button class="nav-btn" data-view="indicators" onclick="switchView('indicators')">
+        <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+        <span id="nav-ind-label">المؤشرات والشواهد</span>
+      </button>
+      <button class="nav-btn" data-view="strength" onclick="switchView('strength')">
+        <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+        <span>قوة الشواهد ومقياس V1.3.6</span>
+      </button>
+      <button class="nav-btn" data-view="templates" onclick="switchView('templates')">
+        <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+        <span>القوالب الموحدة (PDCA)</span>
+      </button>
+      <button class="nav-btn" data-view="docs" onclick="switchView('docs')">
+        <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
+        <span>الوثائق المركزية والفريق</span>
+      </button>
+      <button class="nav-btn edit-only" data-view="import" onclick="switchView('import')">
+        <i data-lucide="file-up" class="w-4 h-4 shrink-0"></i>
+        <span>استيراد PDF / Excel والفجوات</span>
+      </button>
+      <button class="nav-btn" data-view="share" onclick="switchView('share')">
+        <i data-lucide="share-2" class="w-4 h-4 shrink-0 text-amber-300"></i>
+        <span>روابط المقيمين والمدارس</span>
+      </button>
+      <button class="nav-btn" data-view="school" onclick="switchView('school')">
+        <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
+        <span>بيانات المدرسة والهوية</span>
+      </button>
+      <button class="nav-btn" data-view="exports" onclick="switchView('exports')">
+        <i data-lucide="download-cloud" class="w-4 h-4 shrink-0"></i>
+        <span>مركز التصدير والتقارير</span>
+      </button>
+    </nav>
+
+    <!-- Footer quick actions & Credit -->
+    <div class="p-3 border-t border-white/10 space-y-2">
+      <button onclick="toggleReadonlyPreview()" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center gap-2 transition" id="btn-readonly-toggle">
+        <i data-lucide="eye" class="w-4 h-4 text-amber-300"></i>
+        <span>معاينة المقيم (مشاهدة فقط)</span>
+      </button>
+      <div class="text-[11px] text-center text-amber-200/90 font-semibold leading-snug pt-1 border-t border-white/10">
+        إعداد وتصميم:<br>الأستاذ بشير بن خشمان الشلاقي
+      </div>
+      <div class="flex items-center justify-between text-[10.5px] text-emerald-100/60 px-1">
+        <span>الخط: Calibri</span>
+        <span id="autosave-status">حفظ تلقائي ✓</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <main id="main-content" class="flex-1 p-4 md:p-6 lg:p-7">
+      <!-- Read-Only Evaluator Banner -->
+      <div id="readonly-banner" class="hidden mb-4 bg-indigo-50 border-2 border-indigo-300 text-indigo-950 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2.5 font-bold text-sm">
+          <span class="p-1.5 rounded-lg bg-indigo-600 text-white"><i data-lucide="eye" class="w-4 h-4"></i></span>
+          <span>وضع معاينة المقيم الخارجي — مشاهدة فقط (جميع أدوات التعديل والحذف والرفع مقفلة)</span>
+        </div>
+        <button id="btn-exit-readonly" onclick="exitReadonlyPreview()" class="btn-soft text-xs py-1">العودة لوضع التحرير</button>
+      </div>
+
+      <!-- Top Quick Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 hide-in-present">
+        <div>
+          <h2 id="view-title" class="text-xl md:text-2xl font-bold text-[#0F3D37]">لوحة القيادة التنفيذية</h2>
+          <p id="view-subtitle" class="text-sm text-[#5B6E6B]">منصة موحدة مفرغة البيانات — 52 مؤشراً وشواهد جاهزة وقابلة للتحرير بجميع أنواع الملفات</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchView('share')" class="btn-soft text-xs border-amber-300 bg-amber-50/70 text-amber-900" title="إنشاء رابط للمقيمين أو لمدارس الهيئة الملكية">
+            <i data-lucide="link-2" class="w-4 h-4 text-amber-700"></i> مشاركة الروابط
+          </button>
+          <button onclick="exportExcel()" class="btn-soft text-xs" title="تصدير Excel">
+            <i data-lucide="sheet" class="w-4 h-4 text-emerald-700"></i> Excel
+          </button>
+          <button onclick="exportWord()" class="btn-soft text-xs" title="تصدير Word">
+            <i data-lucide="file-type-2" class="w-4 h-4 text-blue-700"></i> Word
+          </button>
+          <button onclick="exportPDF()" class="btn-soft text-xs" title="تصدير PDF">
+            <i data-lucide="printer" class="w-4 h-4 text-rose-700"></i> PDF
+          </button>
+          <button onclick="exportHTMLReport()" class="btn-gold text-xs" title="تصدير HTML">
+            <i data-lucide="globe" class="w-4 h-4"></i> HTML
+          </button>
+          <button onclick="downloadFullSitePackage()" class="btn-primary text-xs" title="تحميل نسخة كاملة من الموقع للاستخدام أو إعادة الرفع">
+            <i data-lucide="package" class="w-4 h-4"></i> تحميل الحزمة
+          </button>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <div id="view-container"></div>
+    </main>
+
+    <!-- Persistent Elegant Credit Footer -->
+    <footer class="credit-footer px-5 py-3.5 mt-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 font-bold text-amber-300">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>إعداد وتصميم: الأستاذ بشير بن خشمان الشلاقي</span>
+        </div>
+        <div class="text-emerald-100/80">
+          المنصة الموحدة لأدلة وشواهد الاعتماد المدرسي (52 مؤشراً)
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Modal Container -->
+<div id="modal-root" class="hidden"></div>
+
+<!-- Toast Container -->
+<div id="toast-root" class="toast-wrap"></div>
+
+<!-- Print PDF Container -->
+<div id="print-report-container" dir="rtl"></div>
+
+<script>
+// ==================== CREDIT CONSTANT ====================
+const AUTHOR_CREDIT = 'إعداد وتصميم: الأستاذ بشير بن خشمان الشلاقي';
+
+// ==================== URL WORKSPACE & READONLY DETECTION ====================
+function parseUrlContext() {
+  const params = new URLSearchParams(window.location.search);
+  const hashStr = (window.location.hash || '').replace(/^#/, '');
+  const hashParams = new URLSearchParams(hashStr.includes('=') ? hashStr : '');
+  const schoolSlug = (params.get('school') || hashParams.get('school') || 'default').trim().replace(/[^\w\u0600-\u06FF-]/g, '_') || 'default';
+  const schoolNameParam = params.get('name') || hashParams.get('name') || '';
+  const readonlyData = hashParams.get('ro_data') || '';
+  const isReadonlyLink = params.get('mode') === 'readonly' || hashParams.get('mode') === 'readonly' || Boolean(readonlyData);
+  return { schoolSlug, schoolNameParam, readonlyData, isReadonlyLink };
+}
+
+const URL_CTX = parseUrlContext();
+const STORAGE_KEY = `etqan_rc_v2_${URL_CTX.schoolSlug}`;
+const IDB_NAME = `etqan_files_v2_${URL_CTX.schoolSlug}`;
+const IDB_STORE = 'attachments';
+
+// ==================== EMBEDDED GROUNDED DATA ====================
+const BASE_DATA = {"domains": [{"name": "الإدارة المدرسية", "weight": 0.25, "count": 19}, {"name": "التعليم والتعلم", "weight": 0.35, "count": 13}, {"name": "نواتج التعلم", "weight": 0.25, "count": 13}, {"name": "البيئة المدرسية", "weight": 0.15, "count": 7}], "indicators": [{"code": "1-1-1-1", "domain": "الإدارة المدرسية", "standard": "التخطيط", "text": "تضع المدرسة خطة تشغيلية شاملة وفق أهداف تطويرية محددة.", "category": "عام", "tools": "تحليل الوثائق + مقابلة الإدارة", "evidence_req": "الخطة التشغيلية المعتمدة، تحليل واقع المدرسة (SWOT)، محضر اعتماد الخطة، قائمة فرق العمل، الجدول الزمني.", "persuasion": "ربط كل هدف في الخطة التشغيلية بمؤشر قياس كمي وزمني واضح، وإظهار مواءمته مع نتائج التقويم الذاتي واحتياجات المدرسة الفعلية.", "owner": "مدير المدرسة", "template": "قالب (2)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-1-1-2", "domain": "الإدارة المدرسية", "standard": "التخطيط", "text": "تتابع المدرسة تنفيذ خطتها التشغيلية وتطورها بما يضمن تحقيق أهدافها.", "category": "عام", "tools": "تحليل الوثائق + مقابلة الإدارة", "evidence_req": "تقارير متابعة تنفيذ الخطة، خطة متابعة مؤشرات الأداء، نسب الإنجاز الدورية، محاضر المراجعة والتعديل.", "persuasion": "تقديم تقارير ربع سنوية تُظهر نسبة الإنجاز الفعلية، مع توثيق التعديلات التي أُجريت على الخطة وأسبابها المبنية على البيانات.", "owner": "مدير المدرسة", "template": "قالب (2)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-2-1-1", "domain": "الإدارة المدرسية", "standard": "قيادة العملية التعليمية", "text": "تعزز المدرسة القيم الإسلامية والهوية الوطنية.", "category": "عام", "tools": "تحليل الوثائق + الملاحظة + المقابلات", "evidence_req": "خطة برامج القيم والهوية الوطنية، تقارير المناسبات الوطنية، الإذاعة المدرسية، منتجات الطلاب وسجل الحضور.", "persuasion": "إبراز أثر البرامج على سلوك المتعلمين داخل الفصول والممرات (وليس الاكتفاء بصور الاحتفالات)، وتوافقها مع استبانات الطلاب وأولياء الأمور.", "owner": "رائد النشاط", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-2-1-2", "domain": "الإدارة المدرسية", "standard": "قيادة العملية التعليمية", "text": "تطبق المدرسة قيم مهنة التعليم وأخلاقياتها، وتتابع الالتزام بها.", "category": "عام", "tools": "تحليل الوثائق + الاستبانات + المقابلات", "evidence_req": "وثيقة قيم مهنة التعليم، محاضر التعريف بها، شواهد نشرها في المجتمع المدرسي، سجل المتابعة والتنبيهات.", "persuasion": "إثبات اطلاع جميع منسوبي المدرسة الجدد والقدامى وتوقيعهم على ميثاق أخلاقيات المهنة، مع شواهد تطبيقية للعدالة والشفافية في التعامل.", "owner": "مدير المدرسة", "template": "قالب (3) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-2-1-3", "domain": "الإدارة المدرسية", "standard": "قيادة العملية التعليمية", "text": "تطبق المدرسة إجراءات محددة؛ لدعم الانضباط المدرسي، وتتابع الالتزام بها.", "category": "عام", "tools": "تحليل الوثائق + المقابلات + الاستبانات", "evidence_req": "قواعد السلوك والمواظبة، إجراءات الانضباط المعتمدة، سجل الانضباط والغياب والتأخر، إشعارات أولياء الأمور.", "persuasion": "توثيق إجراءات متدرجة وعادلة لمعالجة الغياب والتأخر، وإظهار انخفاض ملموس في نسب الغياب مقارنة ببداية العام.", "owner": "وكيل شؤون الطلاب", "template": "قالب (1) + (3)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-2-1-4", "domain": "الإدارة المدرسية", "standard": "قيادة العملية التعليمية", "text": "تنفذ المدرسة برامج وأنشطة تربوية داعمة للسلوك الإيجابي لدى المتعلمين، ومنهم ذوو الإعاقة والموهوبون، وتتابعها.", "category": "عام", "tools": "تحليل الوثائق + المقابلات + الاستبانات", "evidence_req": "خطة برنامج تعزيز السلوك الإيجابي، تقارير البرامج، سجل درجات السلوك، شواهد التكريم، خطط تعديل السلوك الفردية.", "persuasion": "إبراز شمولية البرامج لذوي الإعاقة والموهوبين، وقياس أثرها عبر انخفاض المخالفات السلوكية ونتائج مقابلات المتعلمين.", "owner": "الموجه الطلابي", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-2-1-5", "domain": "الإدارة المدرسية", "standard": "قيادة العملية التعليمية", "text": "تنفذ المدرسة برامج وأنشطة إثرائية؛ لتطوير مواهب المتعلمين، وتهيئتهم للمستقبل، وتتابعها.", "category": "عام", "tools": "تحليل الوثائق + المقابلات + الاستبانات", "evidence_req": "خطة البرامج الإثرائية، خطة رعاية الموهوبين، سجل الموهوبين، نواتج الأنشطة الإثرائية، المشاركات الخارجية.", "persuasion": "ربط البرامج الإثرائية بنتائج الكشف عن المواهب والميول المهنية، وإبراز منتجات طلابية حقيقية وجوائز أو مشاركات موثقة.", "owner": "رائد النشاط", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-3-1-1", "domain": "الإدارة المدرسية", "standard": "المجتمع المدرسي", "text": "تعزز المدرسة بناء العلاقات الإيجابية والتعاون في المجتمع المدرسي.", "category": "عام", "tools": "تحليل الوثائق + الاستبانات + المقابلات", "evidence_req": "خطة المجتمع المدرسي، نتائج استبانة المعلم، محاضر اللقاءات، مبادرات العمل الجماعي، شواهد التحفيز والتكريم.", "persuasion": "اتساق نتائج استبانة المعلمين والمقابلات حول مناخ الثقة والعمل التعاوني، مع وجود آليات واضحة لتكريم المبادرات الجماعية.", "owner": "مدير المدرسة", "template": "قالب (3) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-3-1-2", "domain": "الإدارة المدرسية", "standard": "المجتمع المدرسي", "text": "تعزز المدرسة مشاركة الأسرة في تعلم أبنائهم، والتحضير لمستقبلهم.", "category": "عام", "tools": "تحليل الوثائق + الاستبانات + المقابلات", "evidence_req": "خطة الشراكة مع الأسرة، نتائج استبانة الأسرة، سجل التواصل مع أولياء الأمور، محاضر مجلس أولياء الأمور، تقارير ولي الأمر.", "persuasion": "تقديم أدلة على مشاركة أولياء الأمور في خطط تحسين تعلم أبنائهم وتوجيههم المستقبلي (وليس مجرد دعوات حضور مجالس عامة).", "owner": "وكيل شؤون الطلاب", "template": "قالب (3) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-3-1-3", "domain": "الإدارة المدرسية", "standard": "المجتمع المدرسي", "text": "تعزز المدرسة الشراكة المجتمعية؛ لدعم التعلم والتأثير الإيجابي في المجتمع.", "category": "عام", "tools": "تحليل الوثائق + المقابلات", "evidence_req": "اتفاقيات الشراكة المجتمعية، تقارير الشراكات، شواهد المبادرات المجتمعية، سجل الزيارات والرحلات، الأعمال التطوعية.", "persuasion": "إبراز شراكات نوعية مفعّلة ذات أثر تعليمي أو مجتمعي ملموس ومقاس، مع توثيق مخرجات كل شراكة.", "owner": "رائد النشاط", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-1", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "توفر المدرسة كادراً تعليمياً مكتملاً ومؤهلاً بما يتسق مع المهام الموكلة له.", "category": "خاص بالأهلية (*)", "tools": "تحليل الوثائق + مقابلة الإدارة", "evidence_req": "بيانات الهيئة التعليمية ومؤهلاتها، التشكيلات المدرسية، جدول الإسناد والتخصصات، عقود المعلمين، شواهد سد العجز.", "persuasion": "مطابقة 100% بين التخصص العلمي للمعلم والمواد المسندة إليه في الجدول المدرسي، مع استقرار الكادر وتغطية جميع الفصول.", "owner": "مدير المدرسة", "template": "قالب (8)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-2", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "توفر المدرسة كادراً إدارياً مكتملاً ومؤهلاً بما يتسق مع المهام الموكلة له.", "category": "خاص بالأهلية (*)", "tools": "تحليل الوثائق + مقابلة الإدارة", "evidence_req": "بيانات الهيئة الإدارية ومؤهلاتها، الهيكل التنظيمي للمدرسة، بطاقات الوصف الوظيفي، سجل التكليفات الإدارية.", "persuasion": "وضوح الهيكل التنظيمي وتكامل الأدوار المساندة (وكلاء، موجه طلابي، محضر مختبر، منسق أمن وسلامة) مع مطابقة المؤهلات.", "owner": "مدير المدرسة", "template": "قالب (8)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-3", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "تظهر المدرسة الملاءة والاستدامة المالية.", "category": "خاص بالأهلية (*)", "tools": "تحليل الوثائق + مقابلة الإدارة", "evidence_req": "التقارير المالية المعتمدة، الميزانية التشغيلية، سجل الصندوق المدرسي، مستندات الإيرادات والمصروفات، خطة الاستدامة.", "persuasion": "إظهار توازن مالي مستدام وانتظام صرف الرواتب وتخصيص بند واضح للتطوير المهني وتحديث التجهيزات التعليمية.", "owner": "مدير المدرسة", "template": "قالب (8)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-4", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "تدعم المدرسة منسوبيها للحصول على الرخصة المهنية، وتتابعها.", "category": "عام", "tools": "تحليل الوثائق + المقابلات", "evidence_req": "سجل الرخص المهنية لمنسوبي المدرسة، خطة وشواهد الدعم والتهيئة للاختبارات، نسب الحاصلين على الرخصة.", "persuasion": "إظهار لوحة متابعة دقيقة لنسب الحاصلين على الرخصة المهنية وخطة زمنية لدعم غير الحاصلين عليها بالدورات والمراجع.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (1) + (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-5", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "تدعم المدرسة التطوير المهني لمنسوبيها وفقاً لنتائج التقويم وتحليل احتياجاتهم.", "category": "عام", "tools": "تحليل الوثائق + المقابلات + الاستبانات", "evidence_req": "خطة التطوير المهني، تحليل الاحتياجات التدريبية، سجل البرامج المنفذة، شواهد مجتمعات التعلم المهنية، الدروس التطبيقية.", "persuasion": "إثبات أن البرامج التدريبية مبنية فعلياً على نتائج تقويم الأداء الوظيفي والزيارات الصفية، مع قياس أثر التدريب داخل الصف.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-6", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "تطبق المدرسة التقويم الذاتي المبني على المعايير المعتمدة من الهيئة بشكل مستمر.", "category": "عام", "tools": "تحليل الوثائق + مقابلة فريق التميز", "evidence_req": "ملف التقويم الذاتي، قرار تشكيل فريق التقويم الذاتي، خطة التقويم، تقارير تطبيق الأدوات، محاضر الفريق.", "persuasion": "إظهار دورة تقويم ذاتي مكتملة وموضوعية تستند إلى أدلة حقيقية (لا تقديرات مبالغ فيها) وبمشاركة ممثلي المجتمع المدرسي.", "owner": "منسق التميز والجودة", "template": "قالب (2) + (3)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-4-1-7", "domain": "الإدارة المدرسية", "standard": "التطوير المؤسسي", "text": "تنفذ المدرسة خطة التحسين بناءً على نتائج التقويم المدرسي، وتتابعها.", "category": "عام", "tools": "تحليل الوثائق + مقابلة فريق التميز", "evidence_req": "خطة التحسين المعتمدة، تقرير واقع المدرسة، تقارير المتابعة الدورية، شواهد الإجراءات المنفذة، مؤشرات قياس الأثر.", "persuasion": "ربط كل أولوية تحسين بنتيجة مؤشر منخفض أو متوسط في التقويم الذاتي، وإبراز الفارق المحقق قبل التحسين وبعده.", "owner": "منسق التميز والجودة", "template": "قالب (2)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-5-1-1", "domain": "الإدارة المدرسية", "standard": "حقوق المتعلم وحمايته", "text": "تلتزم المدرسة بالمحافظة على حقوق المتعلمين، وحمايتهم.", "category": "عام", "tools": "تحليل الوثائق + المقابلات + الاستبانات", "evidence_req": "وثيقة إجراءات حماية المتعلم، دليل الإبلاغ عن الحالات، سجل الحالات والإحالات السري، شواهد التوعية بالحقوق، محاضر التوجيه.", "persuasion": "التحقق من معرفة الطلبة والمعلمين بآلية الإبلاغ السرية وحقوق المتعلم أثناء المقابلات، مع حفظ السجلات بسرية تامة.", "owner": "الموجه الطلابي", "template": "قالب (3) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "1-5-1-2", "domain": "الإدارة المدرسية", "standard": "حقوق المتعلم وحمايته", "text": "توفر المدرسة مناخاً آمناً للتعلم والنمو نفسياً واجتماعياً.", "category": "عام", "tools": "تحليل الوثائق + الاستبانات + المقابلات", "evidence_req": "خطة التوجيه الطلابي، نتائج استبانة المتعلم، برامج الدعم النفسي والاجتماعي، سجل المشكلات السلوكية ومعالجتها.", "persuasion": "تطابق الشواهد الورقية مع انطباعات الطلبة في الاستبانات والمقابلات حول الشعور بالأمان النفسي والوقاية من التنمر.", "owner": "الموجه الطلابي", "template": "قالب (1) + (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-1", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "توفر المدرسة فرصاً متكافئة للتعلم تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة والموهوبون.", "category": "عام", "tools": "الملاحظة الصفية + تحليل الوثائق + المقابلات", "evidence_req": "خطة الدعم لذوي الاحتياجات، خطة رعاية الموهوبين، الخطط التربوية الفردية، نماذج الملاحظة الصفية، شواهد التيسير.", "persuasion": "ظهور التمايز وتفريد التعليم بوضوح داخل الحصص المشاهدة (أنشطة متدرجة، تكييف للموهوب وذوي الإعاقة) وليس في الخطط فقط.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-2", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تدعم المدرسة تنفيذ المناهج بما يحقق نواتج التعلم المستهدفة.", "category": "عام", "tools": "تحليل الوثائق + الملاحظة الصفية", "evidence_req": "خطط توزيع المنهج، الخطط الفصلية للمعلمين، تحضير الدروس، شواهد متابعة قطع المنهج، تقارير الزيارات الصفية.", "persuasion": "اتساق تحضير الدروس وتنفيذها الصفي مع نواتج التعلم المستهدفة، مع وجود معالجة فورية لأي تأخر في الخطة الدراسية.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (6) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-3", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تنوع المدرسة في إستراتيجيات التعليم والتعلم؛ لتلبية احتياجات المتعلمين، ودعم تعلمهم.", "category": "عام", "tools": "الملاحظة الصفية + استبانة المتعلم", "evidence_req": "دليل الاستراتيجيات المعتمد، خطط الدروس، نماذج الملاحظة الصفية، نواتج الأنشطة الصفية.", "persuasion": "رصد ممارسات تدريسية نشطة ومتمركزة حول المتعلم في الحصص الصفية (التعلم التعاوني، الاستقصاء، حل المشكلات) بما يتناسب مع أنماط التعلم.", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-4", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تفعل المدرسة التقنية الرقمية؛ لدعم تعلم المتعلمين وتلبية احتياجاتهم.", "category": "عام", "tools": "الملاحظة الصفية + تحليل الوثائق + البيئة", "evidence_req": "خطة توظيف التقنية، جرد التجهيزات الرقمية، شواهد استخدام المنصات، نماذج الملاحظة الصفية، سجل مصادر التعلم.", "persuasion": "توظيف التقنية كأداة تفاعلية بيد الطالب لتعميق الفهم (لا مجرد عرض شرائح PowerPoint تقليدي من المعلم).", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-5", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تنفذ المدرسة أنشطة تعلم تطبيقية ترتبط بحياة المتعلمين.", "category": "عام", "tools": "الملاحظة الصفية + تحليل الوثائق + المقابلات", "evidence_req": "نماذج أنشطة التعليم والتعلم، منتجات الطلاب، صور الأنشطة التطبيقية، تقارير المشاريع والتجارب العملية.", "persuasion": "ربط المفاهيم الدراسية بمواقف حياتية واقعية ومشاريع تطبيقية ينفذها الطلبة ويعرضونها بثقة أثناء الزيارة.", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (4) + (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-6", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تنمي المدرسة المهارات القرائية والعددية الأساسية لدى المتعلمين.", "category": "عام", "tools": "الملاحظة الصفية + تحليل الوثائق", "evidence_req": "خطة المهارات الأساسية، تحليل نتائج نافس، سجل قياس المهارات، برامج التقوية والفاقد التعليمي، نماذج أعمال الطلاب.", "persuasion": "إظهار تشخيص قبلي وبعدي لمستوى الطلبة في القراءة والرياضيات، مع أثر واضح لبرامج المعالجة في تقليص الفاقد.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-7", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تنمي المدرسة مهارات التفكير والبحث والابتكار لدى المتعلمين.", "category": "عام", "tools": "الملاحظة الصفية + تحليل الوثائق + المقابلات", "evidence_req": "خطة برامج التفكير والبحث، مشاريع الطلاب البحثية، المشاركات في المسابقات العلمية، نماذج الملاحظة الصفية.", "persuasion": "طرح المعلمين أسئلة سابرة ومهام مفتوحة النهاية تنمي التحليل والنقد والابتكار خلال الملاحظة الصفية، مع عرض مشاريع بحثية أصلية.", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (6)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-8", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تنمي المدرسة المهارات العاطفية والاجتماعية لدى المتعلمين.", "category": "عام", "tools": "الملاحظة الصفية + المقابلات + الاستبانات", "evidence_req": "خطة المهارات الاجتماعية والعاطفية، برامج الإرشاد الجمعي، شواهد الأنشطة التعاونية والقيادية.", "persuasion": "ملاحظة مهارات التواصل، العمل الجماعي، إدارة الانفعالات، واحترام الرأي الآخر في تفاعلات الطلبة داخل الصف وخارجه.", "owner": "الموجه الطلابي", "template": "قالب (6) + (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-1-1-9", "domain": "التعليم والتعلم", "standard": "بناء خبرات التعلم", "text": "تعزز المدرسة دافعية المتعلمين للتعلم، والاستمتاع به.", "category": "عام", "tools": "الملاحظة الصفية + استبانة المتعلم + المقابلات", "evidence_req": "خطة برامج رفع الدافعية، نتائج استبانة المتعلم، شواهد التحفيز والتكريم (نجم الأسبوع)، سجل المشاركة الصفية.", "persuasion": "بيئة صفية جاذبة وحماس ملحوظ لدى المتعلمين أثناء الحصص، مع تنويع أساليب التعزيز المعنوي والمادي.", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (6) + (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-2-1-1", "domain": "التعليم والتعلم", "standard": "تقويم التعلم", "text": "تطبق المدرسة أساليب وأدوات تقويم متنوعة؛ للكشف عن مستويات أداء المتعلمين المختلفة.", "category": "عام", "tools": "تحليل الوثائق + الملاحظة الصفية", "evidence_req": "خطة التقويم، نماذج تقويم الأداء، أوراق العمل والاختبارات، سجلات الرصد، نماذج التقويم البديل (ملفات الإنجاز/المشاريع).", "persuasion": "عدم الاقتصار على الاختبارات الورقية؛ بل توظيف التقويم التكويني، سلالم التقدير (Rubrics)، والمهام الأدائية المتنوعة.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (6) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-2-1-2", "domain": "التعليم والتعلم", "standard": "تقويم التعلم", "text": "تطبق المدرسة أساليب وأدوات متنوعة؛ لتقويم نواتج التعلم المستهدفة في مناهج التعليم.", "category": "عام", "tools": "تحليل الوثائق + الملاحظة الصفية", "evidence_req": "مواصفات الاختبارات، جدول المواصفات، نماذج الاختبارات، تحليل ارتباط الأسئلة بنواتج التعلم ومستويات بلوم.", "persuasion": "مواءمة دقيقة بين أسئلة التقويم ونواتج التعلم في المنهج، مع تغطية مستويات التفكير العليا في الاختبارات.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (6) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-2-1-3", "domain": "التعليم والتعلم", "standard": "تقويم التعلم", "text": "تحلل المدرسة نتائج التقويم، وتوظفها في تحسين عمليات التعليم والتعلم والتقويم.", "category": "عام", "tools": "تحليل الوثائق + المقابلات", "evidence_req": "تقارير تحليل النتائج، تحليل بطاقة نافس، الخطط العلاجية والإثرائية، محاضر لجنة التحصيل الدراسي، شواهد الإجراءات.", "persuasion": "إثبات إغلاق الحلقة: من تحليل الدرجات -> تشخيص المهارات المفقودة -> تدخل علاجي موثق -> قياس تحسن الأداء بعد التدخل.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5) + (3)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "2-2-1-4", "domain": "التعليم والتعلم", "standard": "تقويم التعلم", "text": "تقدم المدرسة التغذية الراجعة للمتعلمين وأولياء أمورهم، وتتابع تقدمهم بشكل مستمر.", "category": "عام", "tools": "الملاحظة الصفية + تحليل الوثائق + الاستبانات", "evidence_req": "سجلات متابعة أداء المتعلمين، تقارير ولي الأمر الدورية، عينات دفاتر وأعمال الطلاب، سجل التواصل.", "persuasion": "وجود تغذية راجعة وصفية وبنّاءة مكتوبة في دفاتر الطلاب ومنصات التعلم توضح نقاط القوة وخطوات التحسين (لا الاكتفاء بعلامة صح أو درجة).", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (6) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-1-1-1", "domain": "نواتج التعلم", "standard": "التحصيل التعليمي", "text": "يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقاً للاختبارات الوطنية.", "category": "عام", "tools": "نتائج الاختبارات الوطنية (نافس) + تحليل الوثائق", "evidence_req": "بطاقة نتائج نافس، وثيقة تحليل بطاقة نافس والخطة العلاجية، مقارنة أداء المدرسة بالمتوسط الوطني ومستويات الأداء.", "persuasion": "تقديم قراءة بيانية واضحة لمستويات الإتقان في القراءة مقارنة بالمتوسط الوطني ومتوسط المدارس الأهلية المماثلة.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-1-1-2", "domain": "نواتج التعلم", "standard": "التحصيل التعليمي", "text": "يحقق المتعلمون نتائج مرتفعة في مجال الرياضيات وفقاً للاختبارات الوطنية.", "category": "عام", "tools": "نتائج الاختبارات الوطنية (نافس) + تحليل الوثائق", "evidence_req": "بطاقة نتائج نافس، وثيقة تحليل بطاقة نافس والخطة العلاجية، تحليل نتائج الرياضيات مقارنة بالمتوسط الوطني.", "persuasion": "توضيح نسب الطلبة في المستويات العليا (متقدم ومتوسط) في الرياضيات، وربطها بمبادرات رفع الكفاءة الرياضية.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-1-1-3", "domain": "نواتج التعلم", "standard": "التحصيل التعليمي", "text": "يحقق المتعلمون نتائج مرتفعة في مجال العلوم وفقاً للاختبارات الوطنية.", "category": "عام", "tools": "نتائج الاختبارات الوطنية (نافس) + تحليل الوثائق", "evidence_req": "بطاقة نتائج نافس، وثيقة تحليل بطاقة نافس والخطة العلاجية، تحليل نتائج العلوم مقارنة بالمتوسط الوطني.", "persuasion": "إبراز نسب الإتقان في العلوم وربطها بتفعيل المختبرات والتعلم القائم على الاستقصاء.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-1-1-4", "domain": "نواتج التعلم", "standard": "التحصيل التعليمي", "text": "يحقق المتعلمون تقدماً في مجال القراءة قياساً على مستوى أداء المدرسة السابق في الاختبارات الوطنية.", "category": "عام", "tools": "مقارنة دورات الاختبارات الوطنية + تحليل الوثائق", "evidence_req": "بطاقة نتائج نافس للدورتين، وثيقة تحليل الاتجاه عبر الأعوام، جدول المقارنة بين الدورتين، إجراءات التحسين وأثرها.", "persuasion": "إثبات منحنى تصاعدي (Value-Added) بين الدورات مع ربط التحسن ببرامج القراءة والعلاج المطبقة.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-1-1-5", "domain": "نواتج التعلم", "standard": "التحصيل التعليمي", "text": "يحقق المتعلمون تقدماً في مجال الرياضيات قياساً على مستوى أداء المدرسة السابق في الاختبارات الوطنية.", "category": "عام", "tools": "مقارنة دورات الاختبارات الوطنية + تحليل الوثائق", "evidence_req": "بطاقة نتائج نافس للدورتين، وثيقة تحليل الاتجاه عبر الأعوام، جدول المقارنة بين الدورتين، إجراءات التحسين وأثرها.", "persuasion": "توثيق مقدار التقدم العددي في متوسط الرياضيات وتقليص نسبة الطلبة في المستوى الأدنى مقارنة بالدورة السابقة.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-1-1-6", "domain": "نواتج التعلم", "standard": "التحصيل التعليمي", "text": "يحقق المتعلمون تقدماً في مجال العلوم قياساً على مستوى أداء المدرسة السابق في الاختبارات الوطنية.", "category": "عام", "tools": "مقارنة دورات الاختبارات الوطنية + تحليل الوثائق", "evidence_req": "بطاقة نتائج نافس للدورتين، وثيقة تحليل الاتجاه عبر الأعوام، جدول المقارنة بين الدورتين، إجراءات التحسين وأثرها.", "persuasion": "توثيق مقدار التقدم في متوسط العلوم عبر الأعوام وربطه بخطة تحسين المهارات العلمية.", "owner": "وكيل الشؤون التعليمية", "template": "قالب (5)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-1", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يظهر المتعلمون الاعتزاز بالقيم والهوية الوطنية.", "category": "عام", "tools": "المقابلات + الملاحظة + تحليل الوثائق", "evidence_req": "تقارير برامج الهوية الوطنية، مشاركات الطلاب في المناسبات، نواتج الإذاعة والفعاليات، محاضر المقابلات.", "persuasion": "قدرة الطلبة خلال المقابلات على التعبير الواعي عن قيمهم وهويتهم الوطنية وارتباطها برؤية المملكة 2030.", "owner": "رائد النشاط", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-2", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يظهر المتعلمون اتجاهات إيجابية نحو ذواتهم والآخرين.", "category": "عام", "tools": "الاستبانات + المقابلات + الملاحظة", "evidence_req": "نتائج استبانة المتعلم، شواهد برامج الإرشاد، ملحوظات الموجه الطلابي، تقارير بناء الثقة بالنفس.", "persuasion": "ظهور الثقة بالنفس، اللباقة، واحترام الآخرين في حوارات الطلبة ومشاركاتهم الصفية ومقابلات المقيمين.", "owner": "الموجه الطلابي", "template": "قالب (1) + (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-3", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يظهر المتعلمون التزاماً بالممارسات الصحية السليمة.", "category": "عام", "tools": "الملاحظة + المقابلات + تحليل الوثائق", "evidence_req": "خطة الموجه الصحي، البرامج المعززة للصحة، سجل الحالات الصحية، شواهد الفحص والتوعية، رقابة المقصف المدرسي.", "persuasion": "مطابقة الممارسة الفعلية للوثائق: وجبات صحية في المقصف، وعي طلابي بالعادات الغذائية والنشاط البدني، ونظافة شخصية.", "owner": "الموجه الطلابي", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-4", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يشارك المتعلمون في الأنشطة المجتمعية والأعمال التطوعية.", "category": "عام", "tools": "تحليل الوثائق + المقابلات + الاستبانات", "evidence_req": "تقارير المشاركات المجتمعية، سجل الأعمال التطوعية، شهادات المشاركة، صور المبادرات، رصد الساعات التطوعية.", "persuasion": "إبراز مبادرات تطوعية قادها الطلبة بأنفسهم مع توثيق عدد المشاركين والساعات التطوعية وأثرها المجتمعي.", "owner": "رائد النشاط", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-5", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يلتزم المتعلمون بقواعد السلوك والانضباط المدرسي.", "category": "عام", "tools": "تحليل الوثائق + الملاحظة + المقابلات", "evidence_req": "تقارير الانضباط المدرسي والسلوك، سجل درجات السلوك والمواظبة، نسب الحضور اليومية، سجل المخالفات.", "persuasion": "مشاهدة انضباط ذاتي حقيقي للطلبة في الاصطفاف، الانتقال بين الحصص، والفسحة، مدعوماً بنسب حضور مرتفعة.", "owner": "وكيل شؤون الطلاب", "template": "قالب (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-6", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يظهر المتعلمون الاستقلالية، والقدرة على التعلم الذاتي.", "category": "عام", "tools": "الملاحظة الصفية + المقابلات + تحليل الوثائق", "evidence_req": "خطة التعلم الذاتي، مشاريع الطلاب الفردية، نماذج الملاحظة الصفية، ملفات إنجاز المتعلمين.", "persuasion": "قدرة الطلبة على إدارة تعلمهم والبحث عن المعلومة وعرض مشاريعهم الفردية باستقلالية وثقة أمام المقيم.", "owner": "رؤساء الأقسام / المعلمون", "template": "قالب (6) + (1)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "3-2-1-7", "domain": "نواتج التعلم", "standard": "التطور الشخصي والصحي والاجتماعي", "text": "يظهر المتعلمون اعتزازاً بثقافتهم واحتراماً للتنوع الثقافي في المجتمع.", "category": "عام", "tools": "المقابلات + الملاحظة + تحليل الوثائق", "evidence_req": "تقارير البرامج الثقافية، نواتج الفعاليات الثقافية، محاضر المقابلات مع المتعلمين.", "persuasion": "توثيق فعاليات ثقافية تعزز التسامح واحترام التنوع، وظهور هذا الوعي في إجابات الطلبة خلال المقابلات.", "owner": "رائد النشاط", "template": "قالب (4)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-1-1-1", "domain": "البيئة المدرسية", "standard": "المبنى المدرسي", "text": "توفر المدرسة مبنى تعليمياً يستوفي المواصفات والاشتراطات المعتمدة من حيث النوع والخدمات المساندة.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "تقرير حالة المبنى، بيانات المبنى ونوعه، رخصة المبنى التعليمي، صور المرافق، طلبات الصيانة.", "persuasion": "جاهزية المبنى ميدانياً ومطابقة مساحاته وتهويته وإضاءته للاشتراطات المعتمدة أثناء جولة المقيم.", "owner": "وكيل الشؤون المدرسية", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-1-1-2", "domain": "البيئة المدرسية", "standard": "المبنى المدرسي", "text": "تنظيم مبنى المدرسة ملائم لعدد المتعلمين وخصائص المرحلة العمرية، ومنهم ذوو الإعاقة.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "بيانات الفصول وأعداد المتعلمين، متوسط الكثافة الفصلية، شواهد التهيئة والوصول الشامل لذوي الإعاقة (منحدرات/مصاعد/دورات مياه).", "persuasion": "عدم تكدس الفصول، ملاءمة الأثاث للمرحلة العمرية، وتوفر تهيئة حقيقية لذوي الإعاقة في المداخل والمرافق.", "owner": "وكيل الشؤون المدرسية", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-1-1-3", "domain": "البيئة المدرسية", "standard": "المبنى المدرسي", "text": "تتوافر فصول ومعامل ملائمة للعملية التعليمية تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "جرد المعامل والتجهيزات، سجل إشغال المعامل ومصادر التعلم، صور الفصول والمعامل، سجل الصيانة.", "persuasion": "معامل علوم وحاسب ومصادر تعلم مفعّلة ونظيفة ومجهزة بالأدوات الآمنة، مع جداول إشغال محدثة تثبت استخدامها الفعلي.", "owner": "وكيل الشؤون المدرسية", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-1-1-4", "domain": "البيئة المدرسية", "standard": "المبنى المدرسي", "text": "تلبي المرافق والتجهيزات والخدمات المساندة احتياجات المتعلمين، ومنهم ذوو الإعاقة.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "جرد المرافق والخدمات المساندة، شواهد المقصف ودورات المياه والملاعب والعيادة الصحية، سجل الصيانة.", "persuasion": "ملاحظة ميدانية إيجابية للمرافق (عيادة مجهزة، مقصف صحي، دورات مياه مهيأة ونظيفة، أفنية مظللة وآمنة).", "owner": "وكيل الشؤون المدرسية", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-2-1-1", "domain": "البيئة المدرسية", "standard": "الأمن والسلامة", "text": "تتوافر في مبنى المدرسة ومرافقها جميع متطلبات الأمن والسلامة.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "خطة الأمن والسلامة، سجل طفايات الحريق وأجهزة الإنذار، شواهد وتقارير التدريب على الإخلاء، محاضر لجنة السلامة، تصريح الدفاع المدني.", "persuasion": "طفايات حريق مفحوصة وسارية الصلاحية، مخارج طوارئ مفتوحة ومضاءة، خرائط إخلاء واضحة، وتجارب إخلاء موثقة بالوقت والنتائج.", "owner": "منسق الأمن والسلامة", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-2-1-2", "domain": "البيئة المدرسية", "standard": "الأمن والسلامة", "text": "تتابع المدرسة صيانة المبنى وجميع مرافقه وتجهيزاته بشكل دوري.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "خطة الصيانة الدورية، سجل طلبات الصيانة وسرعة الاستجابة، صور قبل وبعد الصيانة، محاضر المتابعة، عقود الصيانة.", "persuasion": "خلو المبنى من الأعطال الظاهرة (أسلاك مكشوفة، تكييف معطل، أبواب تالفة)، مع سجل يثبت سرعة إغلاق بلاغات الصيانة.", "owner": "وكيل الشؤون المدرسية", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}, {"code": "4-2-1-3", "domain": "البيئة المدرسية", "standard": "الأمن والسلامة", "text": "تتابع المدرسة نظافة المبنى المدرسي وجميع مرافقه بشكل مستمر.", "category": "عام", "tools": "ملاحظة البيئة المدرسية + تحليل الوثائق", "evidence_req": "خطة النظافة المدرسية، عقد شركة النظافة، سجل متابعة النظافة اليومي، جولات الإشراف الميدانية.", "persuasion": "نظافة مستمرة وملموسة في الفصول ودورات المياه والأفنية طوال اليوم الدراسي، مع توفر مستلزمات النظافة والتعقيم باستمرار.", "owner": "وكيل الشؤون المدرسية", "template": "قالب (7)", "status": "غير مبدوء", "self_eval": null, "external_eval": null, "due_date": "", "link": "", "notes": ""}], "centralDocs": [{"id": 1, "name": "بطاقة نتائج الاختبارات الوطنية (نافس)", "domains": "نواتج التعلم + التعليم والتعلم", "indicators": "3-1-1-1، 3-1-1-2، 3-1-1-3، 2-1-1-6", "owner": "وكيل الشؤون التعليمية", "impact": "عالية جداً (مؤثرة في 4 مؤشرات)", "status": "غير مبدوء", "link": ""}, {"id": 2, "name": "بطاقة نتائج نافس للدورتين وتحليل الاتجاه", "domains": "نواتج التعلم", "indicators": "3-1-1-4، 3-1-1-5، 3-1-1-6", "owner": "وكيل الشؤون التعليمية", "impact": "عالية جداً (مؤثرة في 3 مؤشرات)", "status": "غير مبدوء", "link": ""}, {"id": 3, "name": "تحليل بطاقة نافس والخطة العلاجية العامة", "domains": "نواتج التعلم + التعليم والتعلم", "indicators": "2-2-1-3، 3-1-1-1 إلى 3-1-1-6", "owner": "وكيل الشؤون التعليمية", "impact": "عالية جداً (تغلق حلقة التحسين)", "status": "غير مبدوء", "link": ""}, {"id": 4, "name": "نتائج استبانات المتعلم والمعلم والأسرة", "domains": "الإدارة + التعليم + نواتج التعلم", "indicators": "1-3-1-1، 1-3-1-2، 1-5-1-2، 2-1-1-9، 3-2-1-2", "owner": "منسق التميز والجودة", "impact": "عالية جداً (تقيس تطابق الواقع)", "status": "غير مبدوء", "link": ""}, {"id": 5, "name": "الخطة التشغيلية وتقارير متابعتها وتطويرها", "domains": "الإدارة المدرسية", "indicators": "1-1-1-1، 1-1-1-2", "owner": "مدير المدرسة", "impact": "أساسية (حاكمة لعمل الإدارة)", "status": "غير مبدوء", "link": ""}, {"id": 6, "name": "ملف التقويم الذاتي وخطة التحسين المعتمدة", "domains": "الإدارة المدرسية", "indicators": "1-4-1-6، 1-4-1-7", "owner": "منسق التميز والجودة", "impact": "أساسية (مفتاح إقناع المقيمين)", "status": "غير مبدوء", "link": ""}, {"id": 7, "name": "خطة رعاية الموهوبين والبرامج الإثرائية", "domains": "الإدارة + التعليم والتعلم", "indicators": "1-2-1-5، 2-1-1-1", "owner": "رائد النشاط", "impact": "عالية", "status": "غير مبدوء", "link": ""}, {"id": 8, "name": "ملفات التشكيلات التعليمية والإدارية والملاءة المالية (*)", "domains": "الإدارة المدرسية (خاص بالأهلية)", "indicators": "1-4-1-1، 1-4-1-2، 1-4-1-3", "owner": "مدير المدرسة", "impact": "إلزامية للمدارس الأهلية", "status": "غير مبدوء", "link": ""}, {"id": 9, "name": "سجلات الرخص المهنية وخطط التطوير المهني", "domains": "الإدارة المدرسية", "indicators": "1-4-1-4، 1-4-1-5", "owner": "وكيل الشؤون التعليمية", "impact": "عالية", "status": "غير مبدوء", "link": ""}, {"id": 10, "name": "خطة التوجيه الطلابي وحماية المتعلم والسلوك", "domains": "الإدارة + نواتج التعلم", "indicators": "1-2-1-3، 1-2-1-4، 1-5-1-1، 1-5-1-2، 3-2-1-5", "owner": "الموجه الطلابي", "impact": "عالية جداً", "status": "غير مبدوء", "link": ""}, {"id": 11, "name": "سجلات الملاحظة الصفية وتوزيع المنهج والتقويم", "domains": "التعليم والتعلم", "indicators": "2-1-1-1 إلى 2-2-1-4", "owner": "وكيل الشؤون التعليمية", "impact": "عالية جداً (وزن المجال 35%)", "status": "غير مبدوء", "link": ""}, {"id": 12, "name": "ملف الأمن والسلامة والصيانة والنظافة وتصاريح المبنى", "domains": "البيئة المدرسية", "indicators": "4-1-1-1 إلى 4-2-1-3", "owner": "منسق الأمن والسلامة / وكيل المدرسية", "impact": "إلزامية (ترصد ميدانياً بالكامل)", "status": "غير مبدوء", "link": ""}]};
+
+const DOMAIN_META = {
+  'الإدارة المدرسية': { color: '#0F766E', bg: '#E6F5F3', border: '#99D5CD', weight: 0.25, badge: 'bg-teal-50 text-teal-800 border-teal-200' },
+  'التعليم والتعلم': { color: '#3730A3', bg: '#ECEBFC', border: '#B9B5F5', weight: 0.35, badge: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
+  'نواتج التعلم': { color: '#B45309', bg: '#FEF3E2', border: '#F5CB8C', weight: 0.25, badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+  'البيئة المدرسية': { color: '#15803D', bg: '#E8F7ED', border: '#9CD9B2', weight: 0.15, badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+};
+
+const EVIDENCE_TYPES = [
+  { id: 'quant_report', name: 'تقرير قياس أثر كمي / بيانات رسمية (نافس، نور)', baseScore: 95, level: 'قوي جداً', color: '#0F766E', note: 'أعلى درجة إقناع للمقيم لأنها بيانات رقمية موثقة ومحايدة تقيس الأثر الفعلي.' },
+  { id: 'minutes_action', name: 'محضر اجتماع معتمد + قرارات ومتابعة تنفيذ', baseScore: 84, level: 'قوي', color: '#15803D', note: 'مقنع عند إرفاق جدول قرارات بمواعيد ومسؤولين وتوقيعات ومتابعة إغلاق القرار.' },
+  { id: 'observation_field', name: 'بطاقة ملاحظة صفية / تقرير ميداني بالصور والفيديو', baseScore: 82, level: 'قوي', color: '#2563EB', note: 'يطابق أداة الملاحظة الصفية والبيئة المدرسية ويثبت الممارسة الفعلية داخل الحصة.' },
+  { id: 'survey_interview', name: 'تحليل استبانات رضا / توثيق مقابلات', baseScore: 74, level: 'متوسط إلى قوي', color: '#7C3AED', note: 'قوي لقياس اتساق الانطباعات بين الطالب والمعلم وولي الأمر بشرط توضيح العينة.' },
+  { id: 'plan_policy', name: 'خطة تشغيلية / سياسة / وثيقة إجراءات معتمدة', baseScore: 60, level: 'متوسط', color: '#B45309', note: 'وثيقة لازمة لكنها غير كافية وحدها أمام المقيم دون شواهد تنفيذ وقياس أثر.' },
+  { id: 'photo_circular', name: 'صور فعاليات / فيديو قصير / تعميم منفرد', baseScore: 38, level: 'ضعيف — يحتاج تعزيز', color: '#DC2626', note: 'لا يُقنع المقيم وحده؛ يجب دمجه مع تقرير أثر وأرقام مستفيدين وتقييم بعدي.' }
+];
+
+const V136_RUBRIC = [
+  { key: 'alignment', label: 'مواءمة المؤشر والتحقق', max: 25, desc: 'ارتباط الشاهد المباشر بمتطلبات المؤشر وأدوات الرصد.' },
+  { key: 'authenticity', label: 'الأصالة وإمكانية الوصول', max: 20, desc: 'صدور الوثيقة بتوقيع/اعتماد وتوفر مرفق أو رابط وصول فعال.' },
+  { key: 'completeness', label: 'الاكتمال', max: 20, desc: 'تضمن الشاهد لجميع عناصر دورة التحسين PDCA.' },
+  { key: 'recency', label: 'الحداثة', max: 10, desc: 'صدور الشاهد وتحديثه للعام الدراسي الحالي.' },
+  { key: 'impact', label: 'الممارسة والأثر حسب النوع', max: 20, desc: 'إثبات أثر كمي/نوعي ملموس (قبل ← بعد).' },
+  { key: 'privacy', label: 'الخصوصية والتنظيم', max: 5, desc: 'تسمية منظمة وحجب البيانات الشخصية الحساسة.' }
+];
+
+const UNIFIED_TEMPLATES = [
+  { id: 'قالب (1)', title: 'بطاقة توثيق شاهد مؤشر اعتماد', subtitle: 'التشخيص القبلي ← الإجراء المنفذ ← قياس الأثر ← الاعتماد', icon: 'file-check-2', color: '#0F766E', fields: ['رمز المؤشر واسمه', 'الهدف والتشخيص القبلي (نقطة الانطلاق)', 'الإجراءات التنفيذية المنفذة والأدلة المرفقة', 'الفئة المستهدفة وعدد المستفيدين', 'مؤشر الأثر الكمي المحقق (قبل ← بعد)', 'نسبة الإنجاز (%)', 'التحديات وفرص التحسين القادمة'] },
+  { id: 'قالب (2)', title: 'الخطة التشغيلية وخطة التحسين (PDCA)', subtitle: 'أهداف تطويرية ومؤشرات أداء KPIs وسجل مراجعة دورية', icon: 'target', color: '#3730A3', fields: ['عنوان الخطة / المجال', 'الهدف الإجرائي المرتبط بالتقويم الذاتي', 'المبادرات والبرامج المنفذة', 'مؤشر الأداء الكمي (KPI) وخط الأساس والمستهدف', 'الجدول الزمني والمسؤول عن التنفيذ', 'نتائج المراجعة الدورية والتعديلات المعتمدة'] },
+  { id: 'قالب (3)', title: 'محضر اجتماع لجنة / فريق التميز', subtitle: 'جدول الأعمال والقرارات القابلة للمتابعة والحضور', icon: 'users', color: '#0F4C45', fields: ['اسم اللجنة / الفريق وموعد الاجتماع', 'محاور جدول الأعمال', 'القرارات المعتمدة والمسؤول وموعد الإنجاز', 'مؤشر التحقق من تنفيذ القرار', 'أسماء الحضور والصفات الوظيفية'] },
+  { id: 'قالب (4)', title: 'تقرير برنامج / فعالية / مبادرة تطوعية', subtitle: 'الأهداف وقياس الأثر ومؤشر رضا المستفيدين', icon: 'sparkles', color: '#B45309', fields: ['اسم البرنامج / الفعالية وتاريخ التنفيذ', 'المجال والمؤشر المرتبط', 'الأهداف التربوية ومراحل التنفيذ', 'عدد المستفيدين ونسبة الرضا (%)', 'الأثر السلوكي / التعليمي المرصود', 'التوصيات والتطوير للدورة القادمة'] },
+  { id: 'قالب (5)', title: 'تحليل نتائج الاختبارات والخطة العلاجية', subtitle: 'تشخيص المهارات المفقودة والتدخل والقياس البعدي', icon: 'bar-chart-3', color: '#9A3412', fields: ['الاختبار (نافس / فصلي / تشخيصي) والمادة والصف', 'المهارات ونواتج التعلم المنخفضة', 'عدد الطلاب المحتاجين للدعم والإثراء', 'الإجراءات العلاجية والإثرائية المنفذة ومدة التنفيذ', 'نتائج القياس البعدي (قبل ← بعد) ونسبة التحسن', 'التوصيات لإغلاق حلقة التحسين'] },
+  { id: 'قالب (6)', title: 'بطاقة الملاحظة الصفية وأثر التطوير المهني', subtitle: 'مطابقة لأداة الملاحظة الصفية وربطها بالتدريب (1-4-1-5)', icon: 'eye', color: '#4338CA', fields: ['المادة والصف والتاريخ (بدون بيانات حساسة)', 'تنويع الاستراتيجيات ومراعاة الفروق الفردية', 'تنمية مهارات التفكير العليا والتعلم النشط', 'التقويم الصفي والتغذية الراجعة', 'الاحتياج التدريبي والبرنامج المقترح', 'الأثر المرصود في الزيارة اللاحقة'] },
+  { id: 'قالب (7)', title: 'تفقد البيئة المدرسية والأمن والسلامة', subtitle: 'قائمة التحقق الميدانية وتوثيق تجربة الإخلاء (4-2-1-1)', icon: 'shield-alert', color: '#15803D', fields: ['المرفق / المبنى وتاريخ الجولة الميدانية', 'العناصر المرصودة وحالتها (مطابق / يحتاج معالجة)', 'الإجراء التصحيحي وتاريخ الإغلاق', 'بيانات تجربة الإخلاء (التاريخ، الزمن، المشاركون)', 'الملاحظات وفرص التحسين البيئي'] },
+  { id: 'قالب (8)', title: 'إثبات الجاهزية المؤسسية للمدارس الأهلية (*)', subtitle: 'مطابقة التشكيلات التعليمية والإدارية والاستدامة المالية', icon: 'building', color: '#A97926', fields: ['الكادر التعليمي المؤهل (المطلوب / الفعلي / نسبة المطابقة %)', 'الكادر الإداري المؤهل (المطلوب / الفعلي / نسبة المطابقة %)', 'البند المالي والتشغيلي وحالة التحقق', 'انتظام الصرف وتخصيص بند التطوير المهني', 'المستندات المثبتة وملاحظات التحقق من الانطباق'] }
+];
+
+const STATUS_OPTIONS = ['مكتمل', 'قيد الإعداد', 'ناقص', 'غير مبدوء'];
+const STATUS_STYLES = {
+  'مكتمل': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  'قيد الإعداد': 'bg-amber-50 text-amber-800 border-amber-200',
+  'ناقص': 'bg-rose-50 text-rose-800 border-rose-200',
+  'غير مبدوء': 'bg-slate-100 text-slate-600 border-slate-200'
+};
+
+const LEVEL_LABELS = {
+  4: { label: 'التميز', color: '#0F766E' },
+  3: { label: 'التقدم', color: '#15803D' },
+  2: { label: 'الانطلاق', color: '#B45309' },
+  1: { label: 'التهيئة', color: '#DC2626' }
+};
+
+// ==================== INDEXEDDB FOR UNLIMITED FILE TYPES (PDF/DOC/XLS/VIDEO/IMAGE/ETC) ====================
+function openFilesDB() {
+  return new Promise((resolve, reject) => {
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = e => reject(e.target.error);
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+async function idbPutFile(record) {
+  const db = await openFilesDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(record);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = e => reject(e.target.error);
+  });
+}
+
+async function idbGetFile(id) {
+  const db = await openFilesDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+async function idbDeleteFile(id) {
+  const db = await openFilesDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = e => reject(e.target.error);
+  });
+}
+
+function formatBytes(bytes) {
+  const b = Number(bytes) || 0;
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(1) + ' MB';
+}
+
+function getFileIconMeta(mime, name) {
+  const m = (mime || '').toLowerCase();
+  const n = (name || '').toLowerCase();
+  if (m.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv)$/.test(n)) return { icon: 'video', label: 'فيديو', color: 'text-purple-700 bg-purple-50 border-purple-200' };
+  if (m.startsWith('image/') || /\.(png|jpe?g|gif|webp|svg|bmp)$/.test(n)) return { icon: 'image', label: 'صورة', color: 'text-teal-700 bg-teal-50 border-teal-200' };
+  if (m.startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/.test(n)) return { icon: 'music', label: 'صوت', color: 'text-pink-700 bg-pink-50 border-pink-200' };
+  if (m.includes('pdf') || n.endsWith('.pdf')) return { icon: 'file-text', label: 'PDF', color: 'text-rose-700 bg-rose-50 border-rose-200' };
+  if (/word|document/.test(m) || /\.(docx?|rtf)$/.test(n)) return { icon: 'file-type-2', label: 'Word', color: 'text-blue-700 bg-blue-50 border-blue-200' };
+  if (/sheet|excel|csv/.test(m) || /\.(xlsx?|csv)$/.test(n)) return { icon: 'sheet', label: 'Excel', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+  if (/presentation|powerpoint/.test(m) || /\.(pptx?)$/.test(n)) return { icon: 'presentation', label: 'PPT', color: 'text-amber-700 bg-amber-50 border-amber-200' };
+  if (/\.(zip|rar|7z)$/.test(n)) return { icon: 'file-archive', label: 'أرشيف', color: 'text-slate-700 bg-slate-100 border-slate-300' };
+  return { icon: 'paperclip', label: 'ملف', color: 'text-slate-700 bg-slate-50 border-slate-200' };
+}
+
+// ==================== STATE INITIALIZATION (BLANK SCHOOL PROFILE!) ====================
+function guessEvidenceType(text) {
+  const t = text || '';
+  if (/نافس|نتائج|تحليل|إحصائ|مؤشر|قياس|مقارن|تقرير مالي|ميزانية|نور/.test(t)) return 'quant_report';
+  if (/محضر|لجنة|اجتماع|مجلس|توقيع/.test(t)) return 'minutes_action';
+  if (/ملاحظة|زيارة|إخلاء|تفقد|جولة|ميداني|صيانة|نظافة|أمن|سلامة/.test(t)) return 'observation_field';
+  if (/استبان|مقابلة|رضا|استطلاع/.test(t)) return 'survey_interview';
+  if (/صور|إذاعة|احتفال|نشر|تعميم/.test(t)) return 'photo_circular';
+  return 'plan_policy';
+}
+
+function defaultRubricForType(typeId) {
+  if (typeId === 'quant_report') return { alignment: 23, authenticity: 18, completeness: 18, recency: 10, impact: 19, privacy: 5 };
+  if (typeId === 'minutes_action') return { alignment: 21, authenticity: 17, completeness: 16, recency: 9, impact: 15, privacy: 4 };
+  if (typeId === 'observation_field') return { alignment: 21, authenticity: 16, completeness: 16, recency: 9, impact: 16, privacy: 4 };
+  if (typeId === 'survey_interview') return { alignment: 19, authenticity: 15, completeness: 15, recency: 8, impact: 14, privacy: 4 };
+  if (typeId === 'photo_circular') return { alignment: 10, authenticity: 9, completeness: 7, recency: 7, impact: 4, privacy: 3 };
+  return { alignment: 16, authenticity: 13, completeness: 12, recency: 8, impact: 9, privacy: 4 };
+}
+
+function calcRubricTotal(r) {
+  if (!r) return 0;
+  return (Number(r.alignment)||0) + (Number(r.authenticity)||0) + (Number(r.completeness)||0) +
+         (Number(r.recency)||0) + (Number(r.impact)||0) + (Number(r.privacy)||0);
+}
+
+function strengthLabel(score) {
+  if (score >= 88) return { label: 'قوي جداً', color: '#0F766E', cls: 'bg-teal-50 text-teal-800 border-teal-200' };
+  if (score >= 72) return { label: 'قوي', color: '#15803D', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+  if (score >= 52) return { label: 'متوسط', color: '#B45309', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
+  return { label: 'ضعيف — يحتاج تعزيز', color: '#DC2626', cls: 'bg-rose-50 text-rose-800 border-rose-200' };
+}
+
+function buildSeedEvidences(ind) {
+  const rawParts = (ind.evidence_req || '').split(/[،,؛;]+/).map(s => s.trim().replace(/\.$/, '')).filter(Boolean);
+  const chosen = rawParts.slice(0, 3);
+  if (chosen.length === 0) chosen.push('شاهد رئيسي للمؤشر ' + ind.code);
+  return chosen.map((title, idx) => {
+    const typeId = guessEvidenceType(title);
+    return {
+      id: `${ind.code}-EV${idx+1}`,
+      title,
+      typeId,
+      status: 'غير مبدوء',
+      owner: ind.owner || '',
+      date: '',
+      link: '',
+      goal: '',
+      procedure: '',
+      impact: '',
+      recommendations: '',
+      attachments: [], // { id, name, mime, size, addedAt }
+      rubric: defaultRubricForType(typeId)
+    };
+  });
+}
+
+function createBlankState() {
+  return {
+    school: {
+      name: URL_CTX.schoolNameParam || '',
+      ministry: '',
+      admin: '',
+      principal: '',
+      coordinator: '',
+      schoolId: '',
+      stage: '',
+      gender: '',
+      schoolType: 'أهلية',
+      year: '',
+      city: '',
+      phone: '',
+      email: '',
+      students: '',
+      teachers: '',
+      admins: '',
+      classrooms: '',
+      vision: '',
+      mission: '',
+      logoDataUrl: '',
+      showSignatures: true
+    },
+    indicators: BASE_DATA.indicators.map(ind => ({
+      ...ind,
+      status: 'غير مبدوء',
+      self_eval: null,
+      external_eval: null,
+      evidences: buildSeedEvidences(ind),
+      applicableNote: ind.code === '1-4-1-3' ? '⚠ تنبيه: يرجى التحقق من انطباق مؤشر الملاءة والاستدامة المالية حسب نوع المدرسة.' : ''
+    })),
+    centralDocs: BASE_DATA.centralDocs.map(d => ({ ...d, status: 'غير مبدوء', link: '' })),
+    templateDrafts: {},
+    schoolDirectory: [], // list of RC schools for link generation
+    activeView: 'dashboard',
+    indicatorViewMode: 'cards',
+    filters: { q: '', domain: 'all', category: 'all', status: 'all', owner: 'all', strength: 'all', tool: 'all' },
+    importPreview: null,
+    importTarget: 'self'
+  };
+}
+
+function encodeBase64Unicode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeBase64Unicode(b64) {
+  const s = b64.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+let isReadonly = URL_CTX.isReadonlyLink;
+
+function loadState() {
+  if (URL_CTX.readonlyData) {
+    try {
+      const decoded = JSON.parse(decodeBase64Unicode(URL_CTX.readonlyData));
+      const base = createBlankState();
+      if (decoded.school) base.school = { ...base.school, ...decoded.school };
+      if (Array.isArray(decoded.indicators)) {
+        decoded.indicators.forEach(patch => {
+          const target = base.indicators.find(i => i.code === patch.c);
+          if (target) {
+            target.status = patch.s || target.status;
+            target.self_eval = patch.se ?? null;
+            target.external_eval = patch.ee ?? null;
+            target.notes = patch.n || '';
+            if (Array.isArray(patch.ev)) {
+              target.evidences = patch.ev.map((e, idx) => ({
+                id: `${target.code}-RO${idx+1}`,
+                title: e.t || '',
+                typeId: e.y || 'plan_policy',
+                status: e.st || 'غير مبدوء',
+                date: e.d || '',
+                link: e.l || '',
+                goal: e.g || '',
+                procedure: e.p || '',
+                impact: e.i || '',
+                recommendations: e.r || '',
+                attachments: [],
+                rubric: e.rb || defaultRubricForType(e.y || 'plan_policy')
+              }));
+            }
+          }
+        });
+      }
+      return base;
+    } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.indicators) && parsed.indicators.length === 52) {
+        const merged = { ...createBlankState(), ...parsed };
+        if (URL_CTX.schoolNameParam && !merged.school.name) merged.school.name = URL_CTX.schoolNameParam;
+        return merged;
+      }
+    }
+  } catch (e) {}
+  return createBlankState();
+}
+
+let state = loadState();
+let chartInstances = {};
+
+function applyReadonlyClass() {
+  document.body.classList.toggle('readonly-mode', isReadonly);
+  const banner = document.getElementById('readonly-banner');
+  if (banner) banner.classList.toggle('hidden', !isReadonly);
+  const exitBtn = document.getElementById('btn-exit-readonly');
+  if (exitBtn) exitBtn.classList.toggle('hidden', URL_CTX.isReadonlyLink);
+  const toggleBtn = document.getElementById('btn-readonly-toggle');
+  if (toggleBtn) {
+    toggleBtn.innerHTML = isReadonly
+      ? `<i data-lucide="edit-3" class="w-4 h-4 text-amber-300"></i><span>${URL_CTX.isReadonlyLink ? 'وضع المشاهدة فقط' : 'إنهاء معاينة المقيم'}</span>`
+      : `<i data-lucide="eye" class="w-4 h-4 text-amber-300"></i><span>معاينة المقيم (مشاهدة فقط)</span>`;
+    if (URL_CTX.isReadonlyLink) toggleBtn.disabled = true;
+  }
+}
+
+function toggleReadonlyPreview() {
+  if (URL_CTX.isReadonlyLink) return;
+  isReadonly = !isReadonly;
+  applyReadonlyClass();
+  switchView(state.activeView || 'dashboard');
+  toast(isReadonly ? 'تم تفعيل وضع معاينة المقيم (مشاهدة فقط)' : 'تمت العودة لوضع التحرير');
+}
+function exitReadonlyPreview() {
+  if (URL_CTX.isReadonlyLink) return;
+  isReadonly = false;
+  applyReadonlyClass();
+  switchView(state.activeView || 'dashboard');
+  toast('تمت العودة لوضع التحرير');
+}
+
+function saveState() {
+  if (isReadonly) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById('autosave-status');
+    if (el) el.textContent = 'حفظ تلقائي ✓';
+  } catch (e) {
+    const el = document.getElementById('autosave-status');
+    if (el) el.textContent = 'حفظ بالجلسة';
+  }
+  updateSidebarStats();
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function toast(msg, type = 'success') {
+  const root = document.getElementById('toast-root');
+  if (!root) return;
+  const el = document.createElement('div');
+  el.className = 'toast-item';
+  if (type === 'error') el.style.borderRightColor = '#F87171';
+  if (type === 'warn') el.style.borderRightColor = '#FBBF24';
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  root.appendChild(el);
+  setTimeout(() => el.remove(), 3400);
+}
+
+// ==================== METRICS ====================
+function getIndicatorStrength(ind) {
+  if (!ind.evidences || ind.evidences.length === 0) return 0;
+  const sum = ind.evidences.reduce((a, ev) => a + calcRubricTotal(ev.rubric), 0);
+  return Math.round(sum / ind.evidences.length);
+}
+
+function getTotalAttachmentsCount() {
+  return getActiveIndicators().reduce((sum, ind) =>
+    sum + (ind.evidences || []).reduce((s, e) => s + ((e.attachments || []).length), 0), 0);
+}
+
+function isPrivateSchool() {
+  const t = (state.school.schoolType || 'أهلية').trim();
+  return !t.includes('حكومي');
+}
+
+function getActiveIndicators() {
+  if (isPrivateSchool()) return state.indicators;
+  return state.indicators.filter(i => !String(i.category || '').includes('*'));
+}
+
+function setSchoolType(type) {
+  if (isReadonly) return;
+  state.school.schoolType = type;
+  if (!isPrivateSchool() && state.filters.category === 'خاص بالأهلية (*)') {
+    state.filters.category = 'all';
+  }
+  saveState();
+  syncSchoolTypeButtons();
+  const nil = document.getElementById('nav-ind-label');
+  if (nil) nil.textContent = `المؤشرات والشواهد (${getActiveIndicators().length})`;
+  switchView(state.activeView || 'dashboard');
+  const cnt = getActiveIndicators().length;
+  toast(`تم التبديل إلى المدارس ال${type} — عدد المؤشرات النشطة: ${cnt} مؤشراً`);
+}
+
+function syncSchoolTypeButtons() {
+  const isPriv = isPrivateSchool();
+  const bp = document.getElementById('btn-type-public');
+  const bpr = document.getElementById('btn-type-private');
+  if (bp && bpr) {
+    bp.className = !isPriv
+      ? 'py-1 rounded-md text-[11.5px] font-bold transition bg-amber-400 text-[#082925] shadow'
+      : 'py-1 rounded-md text-[11.5px] font-bold transition text-emerald-100/80 hover:bg-white/10';
+    bpr.className = isPriv
+      ? 'py-1 rounded-md text-[11.5px] font-bold transition bg-amber-400 text-[#082925] shadow'
+      : 'py-1 rounded-md text-[11.5px] font-bold transition text-emerald-100/80 hover:bg-white/10';
+  }
+  const ml = document.getElementById('mobile-mode-label');
+  if (ml) ml.textContent = `${getActiveIndicators().length} مؤشراً • ${isPriv ? 'أهلية' : 'حكومية'}`;
+}
+
+function computeStats() {
+  const active = getActiveIndicators();
+  const total = active.length;
+  const completed = active.filter(i => i.status === 'مكتمل').length;
+  const inProgress = active.filter(i => i.status === 'قيد الإعداد').length;
+  const missing = active.filter(i => i.status === 'ناقص').length;
+  const notStarted = active.filter(i => i.status === 'غير مبدوء').length;
+  const readiness = total ? Math.round((completed / total) * 100) : 0;
+
+  const selfList = active.filter(i => i.self_eval != null && i.self_eval !== '').map(i => Number(i.self_eval));
+  const selfAvg = selfList.length ? Number((selfList.reduce((a, b) => a + b, 0) / selfList.length).toFixed(2)) : 0;
+
+  const extList = active.filter(i => i.external_eval != null && i.external_eval !== '').map(i => Number(i.external_eval));
+  const extAvg = extList.length ? Number((extList.reduce((a, b) => a + b, 0) / extList.length).toFixed(2)) : 0;
+
+  const allEvidences = active.flatMap(i => i.evidences || []);
+  const avgStrength = allEvidences.length ? Math.round(allEvidences.reduce((a, e) => a + calcRubricTotal(e.rubric), 0) / allEvidences.length) : 0;
+
+  const domainStats = BASE_DATA.domains.map(d => {
+    const items = active.filter(i => i.domain === d.name);
+    const comp = items.filter(i => i.status === 'مكتمل').length;
+    const prog = items.filter(i => i.status === 'قيد الإعداد').length;
+    const miss = items.filter(i => i.status === 'ناقص').length;
+    const ns = items.filter(i => i.status === 'غير مبدوء').length;
+    const sVals = items.filter(i => i.self_eval != null).map(i => Number(i.self_eval));
+    const eVals = items.filter(i => i.external_eval != null).map(i => Number(i.external_eval));
+    const strAvg = items.length ? Math.round(items.reduce((a, i) => a + getIndicatorStrength(i), 0) / items.length) : 0;
+    return {
+      name: d.name, weight: d.weight, count: items.length,
+      completed: comp, inProgress: prog, missing: miss, notStarted: ns,
+      readiness: items.length ? Math.round((comp / items.length) * 100) : 0,
+      selfAvg: sVals.length ? Number((sVals.reduce((a,b)=>a+b,0) / sVals.length).toFixed(2)) : 0,
+      extAvg: eVals.length ? Number((eVals.reduce((a,b)=>a+b,0) / eVals.length).toFixed(2)) : 0,
+      avgStrength: strAvg
+    };
+  });
+
+  let accredBadge = { title: 'بانتظار إدخال التقييمات', desc: 'أدخل التقييمات الذاتية أو استورد تقرير التقويم الخارجي لعرض حالة الاعتماد المتوقعة.' };
+  const activeScores = extList.length > 0 ? domainStats.map(d => d.extAvg) : (selfList.length > 0 ? domainStats.map(d => d.selfAvg) : []);
+  if (activeScores.length === 4 && activeScores.every(v => v > 0)) {
+    const lo = domainStats.find(d => d.name === 'نواتج التعلم')?.[extList.length ? 'extAvg' : 'selfAvg'] || 0;
+    const lowCount = domainStats.filter(d => d.name !== 'نواتج التعلم' && (d[extList.length ? 'extAvg' : 'selfAvg'] < 1.75)).length;
+    if (lo < 1.75 || lowCount >= 2) accredBadge = { title: 'غير معتمد (مخاطر مرتفعة)', desc: 'يوجد مجال في مستوى التهيئة.' };
+    else if (activeScores.every(v => v >= 3.0)) accredBadge = { title: 'اعتماد كامل مؤهل', desc: 'جميع المجالات حققت مستوى التقدم فأعلى.' };
+    else accredBadge = { title: 'اعتماد مشروط (قيد التحسين)', desc: 'بعض المجالات تحتاج خطة تحسين.' };
+  }
+
+  return {
+    total, completed, inProgress, missing, notStarted, readiness,
+    selfAvg, selfCount: selfList.length, extAvg, extCount: extList.length,
+    evidenceCount: allEvidences.length, avgStrength,
+    attachmentsCount: getTotalAttachmentsCount(),
+    domainStats, accredBadge
+  };
+}
+
+function updateSidebarStats() {
+  const st = computeStats();
+  const displayName = state.school.name || 'منصة الاعتماد المدرسي';
+  document.getElementById('sidebar-readiness-pct').textContent = st.readiness + '%';
+  document.getElementById('sidebar-readiness-bar').style.width = st.readiness + '%';
+  document.getElementById('sidebar-complete-count').textContent = `${st.completed} من ${st.total} مؤشراً مكتمل`;
+  document.getElementById('sidebar-school-label').textContent = displayName;
+  document.getElementById('mobile-school-name').textContent = state.school.name || 'المنصة الموحدة للاعتماد المدرسي';
+  document.getElementById('sidebar-year-label').textContent = state.school.year || '—';
+  document.getElementById('sidebar-workspace-label').textContent = URL_CTX.schoolSlug === 'default' ? 'الرئيسية' : decodeURIComponent(URL_CTX.schoolSlug);
+  syncSchoolTypeButtons();
+  const logoBox = document.getElementById('sidebar-logo-box');
+  if (logoBox) {
+    logoBox.innerHTML = state.school.logoDataUrl
+      ? `<img src="${state.school.logoDataUrl}" alt="شعار" class="w-full h-full object-contain bg-white p-0.5">`
+      : `<i data-lucide="award" class="w-6 h-6 text-amber-300"></i>`;
+  }
+}
+
+function destroyCharts() {
+  Object.values(chartInstances).forEach(c => { try { c.destroy(); } catch (e) {} });
+  chartInstances = {};
+}
+
+// ==================== VIEW ROUTING ====================
+const VIEW_META = {
+  dashboard: ['لوحة القيادة التنفيذية', 'متابعة مؤشرات وشواهد الاعتماد المدرسي وفق نوع المدرسة (حكومية 49 مؤشراً / أهلية 52 مؤشراً)'],
+  indicators: ['مصفوفة المؤشرات والشواهد (52 مؤشراً)', 'كل مؤشر يتضمن شواهد جاهزة قابلة للتحرير وإرفاق جميع الملفات (PDF، Word، Excel، صور، فيديو...)'],
+  strength: ['تحليل قوة الشواهد ومقياس V1.3.6', 'تقييم موضوعي لقوة كل نوع شاهد (من 100 نقطة) لتعزيز الملفات قبل زيارة المقيمين'],
+  templates: ['حقيبة القوالب الموحدة (PDCA)', '8 قوالب قياسية موحدة وقابلة للتحرير والتصدير إلى Word وPDF'],
+  docs: ['جرد الوثائق المركزية وتوزيع الفريق', '12 وثيقة محورية تغطي عدة مؤشرات معاً وتوزيع الأدوار على فريق التميز'],
+  import: ['استيراد التقويم الذاتي والخارجي والفجوات', 'قراءة مباشرة من ملفات PDF أو Excel/CSV مع معاينة قبل الاعتماد وتحليل الفجوات'],
+  share: ['روابط المقيمين وتوزيع مدارس الهيئة الملكية', 'إنشاء رابط معاينة للمقيم (مشاهدة فقط) وروابط موحدة مستقلة لكل مدرسة مع دليل الاستضافة المؤقتة'],
+  school: ['بيانات المدرسة والهوية الرسمية', 'مفرغة افتراضياً لتقوم كل مدرسة بتعبئة بياناتها وشعارها لتظهر تلقائياً في كافة المخرجات'],
+  exports: ['مركز التصدير والتقارير الشاملة', 'مخرجات عالية الجودة بخط Calibri (PDF / Excel / Word / HTML) موقّعة باسم المعد']
+};
+
+function switchView(view) {
+  if (isReadonly && view === 'import') view = 'dashboard';
+  state.activeView = view;
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
+  const [title, sub] = VIEW_META[view] || VIEW_META.dashboard;
+  document.getElementById('view-title').textContent = title;
+  document.getElementById('view-subtitle').textContent = sub;
+  closeMobileSidebar();
+  destroyCharts();
+  const root = document.getElementById('view-container');
+  if (view === 'dashboard') renderDashboard(root);
+  else if (view === 'indicators') renderIndicatorsView(root);
+  else if (view === 'strength') renderStrengthView(root);
+  else if (view === 'templates') renderTemplatesView(root);
+  else if (view === 'docs') renderDocsView(root);
+  else if (view === 'import') renderImportView(root);
+  else if (view === 'share') renderShareView(root);
+  else if (view === 'school') renderSchoolView(root);
+  else if (view === 'exports') renderExportsView(root);
+  if (window.lucide) lucide.createIcons();
+  updateSidebarStats();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== 1. DASHBOARD ====================
+function renderDashboard(root) {
+  const st = computeStats();
+  const s = state.school;
+  const schoolHeading = s.name ? esc(s.name) : 'أدخل اسم المدرسة من تبويب «بيانات المدرسة»';
+  const schoolMeta = [s.ministry, s.admin].filter(Boolean).map(esc).join(' • ') || 'منصة الاعتماد المدرسي الموحدة — جاهزة لتعبئة بيانات المدرسة';
+
+  root.innerHTML = `
+    <div class="hero-grad text-white rounded-2xl p-5 md:p-7 mb-5 shadow-lg">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-white/10 border border-amber-300/50 flex items-center justify-center shrink-0 overflow-hidden">
+            ${s.logoDataUrl ? `<img src="${s.logoDataUrl}" class="w-full h-full object-contain bg-white p-1" alt="شعار">` : `<i data-lucide="graduation-cap" class="w-9 h-9 text-amber-300"></i>`}
+          </div>
+          <div>
+            <div class="text-xs text-amber-200/95 font-bold mb-1">${schoolMeta}</div>
+            <h3 class="text-2xl md:text-3xl font-bold leading-tight">${schoolHeading}</h3>
+            <p class="text-sm text-emerald-100/85 mt-1">
+              مدير المدرسة: <strong>${esc(s.principal || 'غير محدد')}</strong> &nbsp;|&nbsp;
+              العام: <strong>${esc(s.year || '—')}</strong> &nbsp;|&nbsp;
+              المرفقات المرفوعة: <strong>${st.attachmentsCount} ملفاً</strong>
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-center backdrop-blur-sm">
+            <div class="text-[11px] text-emerald-100/80">حالة الاعتماد المتوقعة</div>
+            <div class="font-bold text-sm text-amber-300 mt-0.5">${esc(st.accredBadge.title)}</div>
+          </div>
+          <button onclick="switchView('school')" class="btn-soft bg-white/15 text-white border-white/30 hover:bg-white/25 edit-only">
+            <i data-lucide="building-2" class="w-4 h-4"></i> تعبئة البيانات
+          </button>
+          <button onclick="switchView('share')" class="btn-gold">
+            <i data-lucide="share-2" class="w-4 h-4"></i> روابط المقيمين والمدارس
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="card gold-border-top p-4">
+        <div class="flex items-center justify-between text-xs text-[#5B6E6B] font-bold">
+          <span>إجمالي المؤشرات</span>
+          <span class="p-1.5 rounded-lg bg-teal-50 text-teal-700"><i data-lucide="layers" class="w-4 h-4"></i></span>
+        </div>
+        <div class="text-3xl font-bold text-[#0F3D37] mt-2">${st.total}</div>
+        <div class="text-xs text-[#5B6E6B] mt-1">${isPrivateSchool() ? 'أهلية: 49 عام + 3 خاص بالأهلية (*)' : 'حكومية: 49 مؤشراً عاماً معتمداً'}</div>
+      </div>
+      <div class="card p-4" style="border-top:3px solid #15803D">
+        <div class="flex items-center justify-between text-xs text-[#5B6E6B] font-bold">
+          <span>نسبة الجاهزية العامة</span>
+          <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-700"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+        </div>
+        <div class="text-3xl font-bold text-emerald-800 mt-2">${st.readiness}%</div>
+        <div class="text-xs text-[#5B6E6B] mt-1">${st.completed} مكتمل • ${st.inProgress} قيد الإعداد</div>
+      </div>
+      <div class="card p-4" style="border-top:3px solid #3730A3">
+        <div class="flex items-center justify-between text-xs text-[#5B6E6B] font-bold">
+          <span>الشواهد والملفات المرفقة</span>
+          <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-700"><i data-lucide="paperclip" class="w-4 h-4"></i></span>
+        </div>
+        <div class="text-3xl font-bold text-indigo-900 mt-2">${st.evidenceCount}<span class="text-sm font-normal text-slate-500"> شاهد</span></div>
+        <div class="text-xs text-[#5B6E6B] mt-1">${st.attachmentsCount} ملف مرفق (فيديو/صور/PDF/Office)</div>
+      </div>
+      <div class="card p-4" style="border-top:3px solid #C8963E">
+        <div class="flex items-center justify-between text-xs text-[#5B6E6B] font-bold">
+          <span>التقويم الذاتي / الخارجي</span>
+          <span class="p-1.5 rounded-lg bg-amber-50 text-amber-700"><i data-lucide="scale" class="w-4 h-4"></i></span>
+        </div>
+        <div class="text-2xl font-bold text-amber-800 mt-2">${st.selfAvg || '—'} <span class="text-sm text-slate-400 font-normal">/</span> ${st.extAvg || '—'}</div>
+        <div class="text-xs text-[#5B6E6B] mt-1">قوة الشواهد: ${st.avgStrength}/100</div>
+      </div>
+    </div>
+
+    <!-- Domain Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-5">
+      ${st.domainStats.map(d => {
+        const meta = DOMAIN_META[d.name] || {};
+        return `<div class="card card-hover p-4 cursor-pointer" onclick="filterByDomain('${esc(d.name)}')" style="border-right:4px solid ${meta.color}">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-[15px]" style="color:${meta.color}">${esc(d.name)}</span>
+            <span class="pill border ${meta.badge}">الوزن ${Math.round(d.weight*100)}%</span>
+          </div>
+          <div class="flex items-baseline justify-between text-xs text-[#5B6E6B] mb-2">
+            <span>${d.count} مؤشراً (${d.completed} مكتمل)</span>
+            <span class="font-bold text-sm" style="color:${meta.color}">${d.readiness}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-2.5">
+            <div class="h-full rounded-full" style="width:${d.readiness}%; background:${meta.color}"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11.5px] text-[#5B6E6B]">
+            <span>قوة الشواهد: <strong>${d.avgStrength}%</strong></span>
+            <span>ذاتي: <strong>${d.selfAvg || '—'}</strong> | خارجي: <strong>${d.extAvg || '—'}</strong></span>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <h4 class="font-bold text-[#0F3D37] text-sm mb-3 flex items-center gap-2">
+          <i data-lucide="pie-chart" class="w-4 h-4 text-teal-700"></i> توزيع حالات الشواهد للمؤشرات الـ ${st.total}
+        </h4>
+        <div class="relative h-64"><canvas id="chart-status"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h4 class="font-bold text-[#0F3D37] text-sm mb-3 flex items-center gap-2">
+          <i data-lucide="bar-chart-2" class="w-4 h-4 text-indigo-700"></i> الجاهزية وقوة الشواهد حسب المجالات الأربعة
+        </h4>
+        <div class="relative h-64"><canvas id="chart-domains"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h4 class="font-bold text-[#0F3D37] text-sm mb-3 flex items-center gap-2">
+          <i data-lucide="radar" class="w-4 h-4 text-amber-700"></i> مقارنة التقويم الذاتي مقابل الخارجي (من 4)
+        </h4>
+        <div class="relative h-64"><canvas id="chart-compare"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h4 class="font-bold text-[#0F3D37] text-sm mb-3 flex items-center gap-2">
+          <i data-lucide="shield" class="w-4 h-4 text-emerald-700"></i> توزيع قوة الشواهد (${st.evidenceCount} شاهداً)
+        </h4>
+        <div class="relative h-64"><canvas id="chart-strength"></canvas></div>
+      </div>
+    </div>
+  `;
+
+  if (window.Chart) {
+    Chart.defaults.font.family = "'Calibri', 'Segoe UI', Tahoma, Arial, sans-serif";
+    chartInstances.status = new Chart(document.getElementById('chart-status'), {
+      type: 'doughnut',
+      data: {
+        labels: ['مكتمل', 'قيد الإعداد', 'ناقص', 'غير مبدوء'],
+        datasets: [{ data: [st.completed, st.inProgress, st.missing, st.notStarted], backgroundColor: ['#15803D', '#D9A74A', '#DC2626', '#CBD5E1'], borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '62%' }
+    });
+    chartInstances.domains = new Chart(document.getElementById('chart-domains'), {
+      type: 'bar',
+      data: {
+        labels: st.domainStats.map(d => d.name),
+        datasets: [
+          { label: 'الجاهزية %', data: st.domainStats.map(d => d.readiness), backgroundColor: '#0F766E', borderRadius: 6 },
+          { label: 'قوة الشواهد %', data: st.domainStats.map(d => d.avgStrength), backgroundColor: '#D9A74A', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { position: 'bottom' } } }
+    });
+    chartInstances.compare = new Chart(document.getElementById('chart-compare'), {
+      type: 'bar',
+      data: {
+        labels: st.domainStats.map(d => d.name),
+        datasets: [
+          { label: 'الذاتي (من 4)', data: st.domainStats.map(d => d.selfAvg), backgroundColor: '#3730A3', borderRadius: 6 },
+          { label: 'الخارجي (من 4)', data: st.domainStats.map(d => d.extAvg), backgroundColor: '#C8963E', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 4 } }, plugins: { legend: { position: 'bottom' } } }
+    });
+    const allEv = getActiveIndicators().flatMap(i => i.evidences || []);
+    chartInstances.strength = new Chart(document.getElementById('chart-strength'), {
+      type: 'bar',
+      data: {
+        labels: ['قوي جداً (88+)', 'قوي (72-87)', 'متوسط (52-71)', 'ضعيف (<52)'],
+        datasets: [{ label: 'عدد الشواهد', data: [
+          allEv.filter(e => calcRubricTotal(e.rubric) >= 88).length,
+          allEv.filter(e => { const v = calcRubricTotal(e.rubric); return v >= 72 && v < 88; }).length,
+          allEv.filter(e => { const v = calcRubricTotal(e.rubric); return v >= 52 && v < 72; }).length,
+          allEv.filter(e => calcRubricTotal(e.rubric) < 52).length
+        ], backgroundColor: ['#0F766E', '#15803D', '#D9A74A', '#DC2626'], borderRadius: 7 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+    });
+  }
+}
+
+function filterByDomain(domainName) {
+  state.filters.domain = domainName;
+  switchView('indicators');
+}
+
+// ==================== 2. INDICATORS & EVIDENCES ====================
+function getFilteredIndicators() {
+  const f = state.filters;
+  const q = (f.q || '').trim().toLowerCase();
+  return getActiveIndicators().filter(ind => {
+    if (f.domain !== 'all' && ind.domain !== f.domain) return false;
+    if (f.category !== 'all' && ind.category !== f.category) return false;
+    if (f.status !== 'all' && ind.status !== f.status) return false;
+    if (f.owner !== 'all' && ind.owner !== f.owner) return false;
+    if (f.tool !== 'all' && !(ind.tools || '').includes(f.tool)) return false;
+    if (f.strength !== 'all') {
+      const s = getIndicatorStrength(ind);
+      if (f.strength === 'very_strong' && s < 88) return false;
+      if (f.strength === 'strong' && (s < 72 || s >= 88)) return false;
+      if (f.strength === 'medium' && (s < 52 || s >= 72)) return false;
+      if (f.strength === 'weak' && s >= 52) return false;
+    }
+    if (q) {
+      const hay = `${ind.code} ${ind.domain} ${ind.standard} ${ind.text} ${ind.evidence_req} ${ind.persuasion} ${ind.owner} ${(ind.evidences||[]).map(e=>e.title).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderIndicatorsView(root) {
+  const owners = [...new Set(getActiveIndicators().map(i => i.owner).filter(Boolean))].sort();
+  const filtered = getFilteredIndicators();
+
+  root.innerHTML = `
+    <div class="card p-4 mb-4 space-y-3">
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+        <div class="relative flex-1 max-w-lg">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+          <input id="ind-search-input" type="text" value="${esc(state.filters.q)}" oninput="updateFilter('q', this.value)" placeholder="ابحث برمز المؤشر (مثل 1-1-1-1) أو النص أو الشاهد..." class="input-field pr-9">
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button class="tab-chip ${state.indicatorViewMode === 'cards' ? 'active' : ''}" onclick="setIndicatorMode('cards')"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> بطاقات</button>
+          <button class="tab-chip ${state.indicatorViewMode === 'table' ? 'active' : ''}" onclick="setIndicatorMode('table')"><i data-lucide="table" class="w-3.5 h-3.5"></i> جدول</button>
+          <button class="tab-chip ${state.indicatorViewMode === 'grouped' ? 'active' : ''}" onclick="setIndicatorMode('grouped')"><i data-lucide="list-tree" class="w-3.5 h-3.5"></i> شجرة المعايير</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
+        <select class="input-field text-xs py-1.5" onchange="updateFilter('domain', this.value)">
+          <option value="all" ${state.filters.domain==='all'?'selected':''}>جميع المجالات (4)</option>
+          ${BASE_DATA.domains.map(d => { const dc = getActiveIndicators().filter(i=>i.domain===d.name).length; return `<option value="${esc(d.name)}" ${state.filters.domain===d.name?'selected':''}>${esc(d.name)} (${dc})</option>`; }).join('')}
+        </select>
+        <select class="input-field text-xs py-1.5" onchange="updateFilter('category', this.value)">
+          <option value="all" ${state.filters.category==='all'?'selected':''}>كل التصنيفات</option>
+          <option value="عام" ${state.filters.category==='عام'?'selected':''}>عام (49)</option>
+          ${isPrivateSchool() ? `<option value="خاص بالأهلية (*)" ${state.filters.category==='خاص بالأهلية (*)'?'selected':''}>خاص بالأهلية * (3)</option>` : ''}
+        </select>
+        <select class="input-field text-xs py-1.5" onchange="updateFilter('status', this.value)">
+          <option value="all" ${state.filters.status==='all'?'selected':''}>كل الحالات</option>
+          ${STATUS_OPTIONS.map(s => `<option value="${s}" ${state.filters.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <select class="input-field text-xs py-1.5" onchange="updateFilter('strength', this.value)">
+          <option value="all" ${state.filters.strength==='all'?'selected':''}>قوة الشواهد (الكل)</option>
+          <option value="very_strong" ${state.filters.strength==='very_strong'?'selected':''}>قوي جداً (88+)</option>
+          <option value="strong" ${state.filters.strength==='strong'?'selected':''}>قوي (72-87)</option>
+          <option value="medium" ${state.filters.strength==='medium'?'selected':''}>متوسط (52-71)</option>
+          <option value="weak" ${state.filters.strength==='weak'?'selected':''}>ضعيف (&lt;52)</option>
+        </select>
+        <select class="input-field text-xs py-1.5" onchange="updateFilter('tool', this.value)">
+          <option value="all" ${state.filters.tool==='all'?'selected':''}>كل أدوات الرصد</option>
+          <option value="تحليل الوثائق" ${state.filters.tool==='تحليل الوثائق'?'selected':''}>تحليل الوثائق</option>
+          <option value="الملاحظة الصفية" ${state.filters.tool==='الملاحظة الصفية'?'selected':''}>الملاحظة الصفية</option>
+          <option value="المقابلات" ${state.filters.tool==='المقابلات'?'selected':''}>المقابلات</option>
+          <option value="الاستبانات" ${state.filters.tool==='الاستبانات'?'selected':''}>الاستبانات</option>
+          <option value="البيئة المدرسية" ${state.filters.tool==='البيئة المدرسية'?'selected':''}>ملاحظة البيئة</option>
+        </select>
+        <select class="input-field text-xs py-1.5" onchange="updateFilter('owner', this.value)">
+          <option value="all" ${state.filters.owner==='all'?'selected':''}>كل المسؤولين</option>
+          ${owners.map(o => `<option value="${esc(o)}" ${state.filters.owner===o?'selected':''}>${esc(o)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6E6B] pt-1">
+        <span>النتائج المعروضة: <strong class="text-[#0F3D37]">${filtered.length}</strong> من أصل ${getActiveIndicators().length} مؤشراً (${isPrivateSchool() ? "أهلية" : "حكومية"})</span>
+        ${Object.values(state.filters).some(v => v && v !== 'all') ? `<button onclick="resetFilters()" class="text-rose-700 font-bold hover:underline">مسح الفلاتر</button>` : ''}
+      </div>
+    </div>
+    <div id="indicators-list-area"></div>
+  `;
+  renderIndicatorsListArea(filtered);
+}
+
+function renderIndicatorsListArea(filtered) {
+  const area = document.getElementById('indicators-list-area');
+  if (!area) return;
+  if (filtered.length === 0) {
+    area.innerHTML = `<div class="card p-10 text-center text-[#5B6E6B]">لا توجد مؤشرات مطابقة. <button onclick="resetFilters()" class="text-teal-700 font-bold underline mr-1">إعادة ضبط</button></div>`;
+    return;
+  }
+
+  if (state.indicatorViewMode === 'cards') {
+    area.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${filtered.map(ind => indicatorCardHTML(ind)).join('')}</div>`;
+  } else if (state.indicatorViewMode === 'table') {
+    area.innerHTML = `<div class="card overflow-hidden"><div class="overflow-x-auto">
+      <table class="w-full text-sm text-right">
+        <thead>
+          <tr class="bg-[#0F4C45] text-white text-xs">
+            <th class="p-3">الرمز</th>
+            <th class="p-3">المجال / المعيار</th>
+            <th class="p-3 min-w-[260px]">نص المؤشر الرسمي</th>
+            <th class="p-3">الحالة</th>
+            <th class="p-3">ذاتي</th>
+            <th class="p-3">خارجي</th>
+            <th class="p-3">قوة الشواهد</th>
+            <th class="p-3">مرفقات</th>
+            <th class="p-3">إجراء</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E4ECE9]">
+          ${filtered.map(ind => {
+            const str = getIndicatorStrength(ind);
+            const sMeta = strengthLabel(str);
+            const dMeta = DOMAIN_META[ind.domain] || {};
+            const attCnt = (ind.evidences||[]).reduce((s,e)=>s+((e.attachments||[]).length),0);
+            return `<tr class="hover:bg-[#F7FBFA]">
+              <td class="p-2.5 font-bold whitespace-nowrap">${esc(ind.code)}</td>
+              <td class="p-2.5 whitespace-nowrap"><span class="pill border ${dMeta.badge}">${esc(ind.domain)}</span><div class="text-[11px] text-[#5B6E6B] mt-0.5">${esc(ind.standard)}</div></td>
+              <td class="p-2.5 text-[13px] leading-snug">${esc(ind.text)}</td>
+              <td class="p-2.5">
+                <select class="input-field text-xs py-1 px-2 min-w-[104px]" ${isReadonly?'disabled':''} onchange="quickUpdateInd('${esc(ind.code)}','status',this.value)">
+                  ${STATUS_OPTIONS.map(s => `<option value="${s}" ${ind.status===s?'selected':''}>${s}</option>`).join('')}
+                </select>
+              </td>
+              <td class="p-2.5">
+                <select class="input-field text-xs py-1 px-2 min-w-[78px]" ${isReadonly?'disabled':''} onchange="quickUpdateInd('${esc(ind.code)}','self_eval',this.value?Number(this.value):null)">
+                  <option value="">—</option>
+                  ${[4,3,2,1].map(n => `<option value="${n}" ${Number(ind.self_eval)===n?'selected':''}>${n}</option>`).join('')}
+                </select>
+              </td>
+              <td class="p-2.5">
+                <select class="input-field text-xs py-1 px-2 min-w-[78px]" ${isReadonly?'disabled':''} onchange="quickUpdateInd('${esc(ind.code)}','external_eval',this.value?Number(this.value):null)">
+                  <option value="">—</option>
+                  ${[4,3,2,1].map(n => `<option value="${n}" ${Number(ind.external_eval)===n?'selected':''}>${n}</option>`).join('')}
+                </select>
+              </td>
+              <td class="p-2.5 whitespace-nowrap font-bold text-xs" style="color:${sMeta.color}">${str}%</td>
+              <td class="p-2.5 text-center font-bold text-indigo-700">${attCnt}</td>
+              <td class="p-2.5 whitespace-nowrap"><button onclick="openIndicatorModal('${esc(ind.code)}')" class="btn-primary text-xs py-1 px-2.5">${isReadonly?'معاينة':'تحرير'}</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div></div>`;
+  } else {
+    area.innerHTML = BASE_DATA.domains.map(d => {
+      const dItems = filtered.filter(i => i.domain === d.name);
+      if (!dItems.length) return '';
+      const meta = DOMAIN_META[d.name] || {};
+      const standards = [...new Set(dItems.map(i => i.standard))];
+      return `<div class="card mb-4 overflow-hidden" style="border-top:4px solid ${meta.color}">
+        <div class="p-4 flex items-center justify-between" style="background:${meta.bg}">
+          <div class="flex items-center gap-2.5"><h3 class="font-bold text-lg" style="color:${meta.color}">${esc(d.name)}</h3><span class="pill border bg-white/80" style="color:${meta.color};border-color:${meta.border}">الوزن ${Math.round(d.weight*100)}%</span></div>
+          <span class="text-xs font-bold">${dItems.length} مؤشر</span>
+        </div>
+        <div class="p-4 space-y-3">
+          ${standards.map(std => {
+            const sItems = dItems.filter(i => i.standard === std);
+            return `<div class="border border-[#E3ECE9] rounded-xl overflow-hidden">
+              <div class="bg-[#F6FAF9] px-4 py-2 font-bold text-sm text-[#0F3D37] flex justify-between"><span>معيار: ${esc(std)}</span><span class="text-xs text-[#5B6E6B]">${sItems.length}</span></div>
+              <div class="divide-y divide-[#ECF2F0]">
+                ${sItems.map(ind => {
+                  const attCnt = (ind.evidences||[]).reduce((s,e)=>s+((e.attachments||[]).length),0);
+                  return `<div class="p-3 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-[#FAFDFC]">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                        <span class="font-bold text-xs px-2 py-0.5 rounded bg-[#0F4C45] text-white">${esc(ind.code)}</span>
+                        <span class="pill border ${STATUS_STYLES[ind.status]}">${esc(ind.status)}</span>
+                        ${attCnt ? `<span class="pill border bg-indigo-50 text-indigo-700 border-indigo-200">${attCnt} مرفق</span>` : ''}
+                      </div>
+                      <p class="text-sm font-semibold">${esc(ind.text)}</p>
+                    </div>
+                    <button onclick="openIndicatorModal('${esc(ind.code)}')" class="btn-soft text-xs py-1.5 shrink-0">${isReadonly?'معاينة الشواهد':'إدارة الشواهد'}</button>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+function indicatorCardHTML(ind) {
+  const dMeta = DOMAIN_META[ind.domain] || {};
+  const str = getIndicatorStrength(ind);
+  const sMeta = strengthLabel(str);
+  const evCount = (ind.evidences || []).length;
+  const attCnt = (ind.evidences || []).reduce((s, e) => s + ((e.attachments || []).length), 0);
+
+  return `<div class="card card-hover flex flex-col overflow-hidden" style="border-top:4px solid ${dMeta.color}">
+    <div class="p-4 flex-1 flex flex-col">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold text-xs px-2.5 py-0.5 rounded-md text-white" style="background:${dMeta.color}">${esc(ind.code)}</span>
+          <span class="pill border ${dMeta.badge}">${esc(ind.standard)}</span>
+          ${ind.category.includes('*') ? '<span class="pill border bg-amber-50 text-amber-800 border-amber-300">أهلي *</span>' : ''}
+        </div>
+        <span class="pill border ${STATUS_STYLES[ind.status]}">${esc(ind.status)}</span>
+      </div>
+      <h4 class="font-bold text-[15px] text-[#172321] leading-snug mb-2">${esc(ind.text)}</h4>
+      ${ind.applicableNote ? `<div class="text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-2.5 py-1 mb-2 font-semibold">${esc(ind.applicableNote)}</div>` : ''}
+      <div class="text-xs text-[#5B6E6B] mb-2.5 line-clamp-2"><strong class="text-[#0F4C45]">ما يُقنع المقيم:</strong> ${esc(ind.persuasion)}</div>
+      <div class="flex flex-wrap gap-1 mb-3">
+        ${(ind.tools || '').split('+').map(t => `<span class="text-[11px] bg-[#F1F6F4] text-[#3B524E] px-2 py-0.5 rounded border border-[#DCE6E3]">${esc(t.trim())}</span>`).join('')}
+        ${attCnt ? `<span class="text-[11px] bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded border border-indigo-200 font-bold">📎 ${attCnt} مرفق</span>` : ''}
+      </div>
+      <div class="mt-auto space-y-2 pt-2.5 border-t border-[#EDF3F1]">
+        <div>
+          <div class="flex items-center justify-between text-[11.5px] mb-1">
+            <span class="font-bold text-[#465B57]">قوة الشواهد (${evCount} شواهد)</span>
+            <span class="font-bold" style="color:${sMeta.color}">${str}% • ${sMeta.label}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full" style="width:${str}%;background:${sMeta.color}"></div></div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[#5B6E6B]">
+          <span>ذاتي: <strong class="text-indigo-800">${ind.self_eval ? ind.self_eval+'/4' : '—'}</strong> | خارجي: <strong class="text-amber-800">${ind.external_eval ? ind.external_eval+'/4' : '—'}</strong></span>
+          <span class="text-[11px] truncate max-w-[110px]">${esc(ind.owner)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#F6FAF9] px-4 py-2.5 border-t border-[#E6EEEC] flex items-center gap-2">
+      <button onclick="openIndicatorModal('${esc(ind.code)}')" class="btn-primary text-xs py-1.5 px-3 flex-1">
+        <i data-lucide="${isReadonly?'eye':'file-edit'}" class="w-3.5 h-3.5"></i> ${isReadonly?'معاينة الشواهد':'تحرير وإرفاق ملفات'} (${evCount})
+      </button>
+      <button onclick="exportSingleIndicatorWord('${esc(ind.code)}')" class="btn-soft text-xs py-1.5 px-2.5" title="تصدير Word"><i data-lucide="file-down" class="w-3.5 h-3.5 text-blue-700"></i></button>
+    </div>
+  </div>`;
+}
+
+function updateFilter(key, val) {
+  state.filters[key] = val;
+  if (key === 'q') renderIndicatorsListArea(getFilteredIndicators());
+  else renderIndicatorsView(document.getElementById('view-container'));
+}
+function resetFilters() {
+  state.filters = { q: '', domain: 'all', category: 'all', status: 'all', owner: 'all', strength: 'all', tool: 'all' };
+  renderIndicatorsView(document.getElementById('view-container'));
+}
+function setIndicatorMode(mode) {
+  state.indicatorViewMode = mode;
+  renderIndicatorsView(document.getElementById('view-container'));
+}
+function quickUpdateInd(code, field, val) {
+  if (isReadonly) return;
+  const ind = state.indicators.find(i => i.code === code);
+  if (!ind) return;
+  ind[field] = val;
+  saveState();
+  toast(`تم تحديث المؤشر ${code}`);
+}
+
+// ==================== INDICATOR MODAL WITH UNIVERSAL FILE UPLOAD ====================
+function openIndicatorModal(code) {
+  const ind = state.indicators.find(i => i.code === code);
+  if (!ind) return;
+  const dMeta = DOMAIN_META[ind.domain] || {};
+  const str = getIndicatorStrength(ind);
+  const sMeta = strengthLabel(str);
+  const dis = isReadonly ? 'disabled' : '';
+  const root = document.getElementById('modal-root');
+  root.classList.remove('hidden');
+
+  root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-panel">
+      <div class="p-5 text-white flex items-start justify-between gap-4 rounded-t-[17px]" style="background:linear-gradient(135deg,#082925,${dMeta.color || '#0F4C45'})">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-white/20 font-bold text-xs">${esc(ind.code)}</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400/25 border border-amber-300/40 text-amber-100 text-xs font-bold">${esc(ind.domain)} • ${esc(ind.standard)}</span>
+            ${isReadonly ? '<span class="px-2.5 py-0.5 rounded-md bg-indigo-500 text-white text-xs font-bold">مشاهدة فقط</span>' : ''}
+          </div>
+          <h3 class="text-lg md:text-xl font-bold leading-snug">${esc(ind.text)}</h3>
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-lg bg-white/15 hover:bg-white/25 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#F6FAF9] p-4 rounded-xl border border-[#DCE6E3]">
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">حالة المؤشر</label>
+            <select ${dis} class="input-field text-xs" onchange="updateIndField('${esc(ind.code)}','status',this.value,true)">
+              ${STATUS_OPTIONS.map(s => `<option value="${s}" ${ind.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">التقييم الذاتي (1-4)</label>
+            <select ${dis} class="input-field text-xs" onchange="updateIndField('${esc(ind.code)}','self_eval',this.value?Number(this.value):null,true)">
+              <option value="">غير محدد</option>
+              ${[4,3,2,1].map(n => `<option value="${n}" ${Number(ind.self_eval)===n?'selected':''}>${n} - ${LEVEL_LABELS[n].label}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">التقويم الخارجي (1-4)</label>
+            <select ${dis} class="input-field text-xs" onchange="updateIndField('${esc(ind.code)}','external_eval',this.value?Number(this.value):null,true)">
+              <option value="">غير محدد</option>
+              ${[4,3,2,1].map(n => `<option value="${n}" ${Number(ind.external_eval)===n?'selected':''}>${n} - ${LEVEL_LABELS[n].label}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">المسؤول</label>
+            <input ${dis} type="text" class="input-field text-xs" value="${esc(ind.owner)}" onchange="updateIndField('${esc(ind.code)}','owner',this.value)">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-amber-900 mb-1 flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-4 h-4"></i> ما يُقنع المقيمين</div>
+            <p class="text-[13px] text-amber-950/90">${esc(ind.persuasion)}</p>
+          </div>
+          <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-teal-900 mb-1 flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i> أدوات الرصد والوثائق المطلوبة</div>
+            <p class="text-[13px] text-teal-950/90"><strong>الأدوات:</strong> ${esc(ind.tools)}<br><strong>الشواهد:</strong> ${esc(ind.evidence_req)}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E6EEEC]">
+          <div>
+            <h4 class="font-bold text-base text-[#0F3D37]">الشواهد الجاهزة والقابلة للتحرير (${(ind.evidences||[]).length})</h4>
+            <p class="text-xs text-[#5B6E6B]">تقبل جميع أنواع الملفات: PDF، Word، Excel، PowerPoint، صور، فيديو، صوت، أرشيف ZIP وغيرها.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${!isReadonly ? `<button onclick="addNewEvidence('${esc(ind.code)}')" class="btn-gold text-xs"><i data-lucide="plus" class="w-4 h-4"></i> إضافة شاهد جديد</button>` : ''}
+            <button onclick="exportSingleIndicatorWord('${esc(ind.code)}')" class="btn-soft text-xs"><i data-lucide="file-down" class="w-4 h-4 text-blue-700"></i> Word</button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${(ind.evidences || []).map((ev, idx) => {
+            const evScore = calcRubricTotal(ev.rubric);
+            const evMeta = strengthLabel(evScore);
+            const atts = ev.attachments || [];
+            return `<div class="border border-[#D5E2DE] rounded-xl p-4 bg-white shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#ECF2F0]">
+                <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                  <span class="px-2 py-0.5 rounded bg-[#0F4C45] text-white text-xs font-bold">شاهد ${idx+1}</span>
+                  <input ${dis} type="text" class="input-field font-bold text-sm py-1" value="${esc(ev.title)}" onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','title',this.value)">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="pill border ${evMeta.cls}">القوة: ${evScore}/100</span>
+                  ${!isReadonly ? `<button onclick="deleteEvidence('${esc(ind.code)}','${esc(ev.id)}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="حذف الشاهد"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+                <div class="md:col-span-2">
+                  <label class="block text-[11px] font-bold text-[#465B57] mb-1">نوع الشاهد</label>
+                  <select ${dis} class="input-field text-xs py-1.5" onchange="changeEvidenceType('${esc(ind.code)}','${esc(ev.id)}',this.value)">
+                    ${EVIDENCE_TYPES.map(t => `<option value="${t.id}" ${ev.typeId===t.id?'selected':''}>${esc(t.name)} — ${t.level}</option>`).join('')}
+                  </select>
+                </div>
+                <div><label class="block text-[11px] font-bold text-[#465B57] mb-1">الحالة</label>
+                  <select ${dis} class="input-field text-xs py-1.5" onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','status',this.value)">
+                    ${STATUS_OPTIONS.map(s => `<option value="${s}" ${ev.status===s?'selected':''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <div><label class="block text-[11px] font-bold text-[#465B57] mb-1">التاريخ</label>
+                  <input ${dis} type="text" class="input-field text-xs py-1.5" value="${esc(ev.date)}" placeholder="YYYY-MM-DD" onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','date',this.value)">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                <div><label class="block text-[11px] font-bold text-[#0F4C45] mb-1">الهدف والتشخيص القبلي (Plan)</label>
+                  <textarea ${dis} rows="2" class="input-field text-xs" placeholder="اكتب الهدف والتشخيص القبلي..." onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','goal',this.value)">${esc(ev.goal)}</textarea></div>
+                <div><label class="block text-[11px] font-bold text-[#0F4C45] mb-1">الإجراء التنفيذي المنفذ (Do)</label>
+                  <textarea ${dis} rows="2" class="input-field text-xs" placeholder="اكتب الإجراءات المنفذة..." onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','procedure',this.value)">${esc(ev.procedure)}</textarea></div>
+                <div><label class="block text-[11px] font-bold text-[#0F4C45] mb-1">قياس الأثر الكمي قبل ← بعد (Check)</label>
+                  <textarea ${dis} rows="2" class="input-field text-xs" placeholder="مثال: ارتفاع الإتقان من 68% إلى 89%..." onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','impact',this.value)">${esc(ev.impact)}</textarea></div>
+                <div><label class="block text-[11px] font-bold text-[#0F4C45] mb-1">التوصيات والتحسين القادم (Act)</label>
+                  <textarea ${dis} rows="2" class="input-field text-xs" placeholder="اكتب التوصيات..." onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','recommendations',this.value)">${esc(ev.recommendations)}</textarea></div>
+              </div>
+
+              <!-- UNIVERSAL FILE ATTACHMENTS BOX -->
+              <div class="bg-[#F6FAF9] border border-[#CFE0DC] rounded-xl p-3 mb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="text-xs font-bold text-[#0F3D37] flex items-center gap-1.5">
+                    <i data-lucide="paperclip" class="w-4 h-4 text-teal-700"></i>
+                    <span>المرفقات والملفات (${atts.length}) — يقبل جميع الصيغ بما فيها فيديو وصور</span>
+                  </div>
+                  ${!isReadonly ? `
+                    <input type="file" id="file-in-${esc(ev.id)}" multiple accept="*/*" class="hidden" onchange="handleEvidenceFileUpload('${esc(ind.code)}','${esc(ev.id)}',this.files)">
+                    <button onclick="document.getElementById('file-in-${esc(ev.id)}').click()" class="btn-primary text-xs py-1 px-3">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i> رفع ملفات (أي نوع)
+                    </button>
+                  ` : ''}
+                </div>
+
+                ${atts.length === 0
+                  ? `<div class="text-xs text-[#5B6E6B] py-2">لا توجد ملفات مرفقة حالياً. يمكنك رفع صور، فيديو، PDF، Word، Excel، PowerPoint، صوت، أو ملف مضغوط.</div>`
+                  : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      ${atts.map(att => {
+                        const fm = getFileIconMeta(att.mime, att.name);
+                        return `<div class="bg-white border border-[#DCE6E3] rounded-lg p-2 flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${fm.color}"><i data-lucide="${fm.icon}" class="w-4 h-4"></i></span>
+                            <div class="min-w-0">
+                              <div class="text-xs font-bold truncate" title="${esc(att.name)}">${esc(att.name)}</div>
+                              <div class="text-[10.5px] text-[#5B6E6B]">${fm.label} • ${formatBytes(att.size)}</div>
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="previewAttachment('${esc(att.id)}','${esc(att.name)}','${esc(att.mime)}')" class="p-1.5 rounded bg-teal-50 text-teal-700 hover:bg-teal-100" title="معاينة"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="downloadAttachment('${esc(att.id)}','${esc(att.name)}')" class="p-1.5 rounded bg-blue-50 text-blue-700 hover:bg-blue-100" title="تحميل"><i data-lucide="download" class="w-3.5 h-3.5"></i></button>
+                            ${!isReadonly ? `<button onclick="removeAttachment('${esc(ind.code)}','${esc(ev.id)}','${esc(att.id)}')" class="p-1.5 rounded bg-rose-50 text-rose-600 hover:bg-rose-100" title="حذف"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+                          </div>
+                        </div>`;
+                      }).join('')}
+                    </div>`}
+
+                <div class="mt-2.5 pt-2 border-t border-[#DCE6E3]">
+                  <label class="block text-[11px] font-bold text-[#465B57] mb-1">أو رابط رقمي خارجي (OneDrive / Google Drive / YouTube / منصة إتقان)</label>
+                  <div class="flex gap-2">
+                    <input ${dis} type="text" class="input-field text-xs py-1" value="${esc(ev.link)}" placeholder="https://..." onchange="updateEvidenceField('${esc(ind.code)}','${esc(ev.id)}','link',this.value)">
+                    ${ev.link ? `<a href="${esc(ev.link)}" target="_blank" rel="noopener noreferrer" class="btn-soft text-xs py-1 px-2.5 shrink-0">فتح الرابط</a>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              ${!isReadonly ? `<details class="bg-[#F6FAF9] border border-[#DCE6E3] rounded-lg p-3">
+                <summary class="cursor-pointer text-xs font-bold text-[#0F3D37] flex items-center justify-between">
+                  <span>تعديل درجة قوة الشاهد التفصيلية (V1.3.6 — من 100 نقطة)</span>
+                  <span style="color:${evMeta.color}">${evScore}/100</span>
+                </summary>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                  ${V136_RUBRIC.map(r => `<div>
+                    <div class="flex justify-between text-[11px] mb-1"><span class="font-bold">${esc(r.label)}</span><span id="lbl-${esc(ev.id)}-${r.key}" class="font-bold text-teal-800">${ev.rubric?.[r.key]??0}/${r.max}</span></div>
+                    <input type="range" min="0" max="${r.max}" value="${ev.rubric?.[r.key]??0}" class="range-slider w-full" oninput="updateRubricSlider('${esc(ind.code)}','${esc(ev.id)}','${r.key}',this.value,${r.max})">
+                  </div>`).join('')}
+                </div>
+              </details>` : ''}
+            </div>`;
+          }).join('')}
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-[#E6EEEC]">
+          <button onclick="closeModal()" class="btn-primary">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  if (window.lucide) lucide.createIcons();
+}
+
+async function handleEvidenceFileUpload(code, evId, fileList) {
+  if (isReadonly || !fileList || !fileList.length) return;
+  const ind = state.indicators.find(i => i.code === code);
+  const ev = ind?.evidences?.find(e => e.id === evId);
+  if (!ev) return;
+  if (!ev.attachments) ev.attachments = [];
+  let uploaded = 0;
+  for (const file of Array.from(fileList)) {
+    const id = `ATT_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+    try {
+      await idbPutFile({ id, name: file.name, mime: file.type || 'application/octet-stream', size: file.size, blob: file });
+      ev.attachments.push({ id, name: file.name, mime: file.type || 'application/octet-stream', size: file.size, addedAt: new Date().toISOString() });
+      uploaded++;
+    } catch (err) {
+      toast(`تعذر حفظ الملف ${file.name}: مساحة التخزين غير كافية`, 'error');
+    }
+  }
+  saveState();
+  openIndicatorModal(code);
+  if (uploaded > 0) toast(`تم إرفاق ${uploaded} ملف بنجاح`);
+}
+
+async function previewAttachment(attId, name, mime) {
+  try {
+    const rec = await idbGetFile(attId);
+    if (!rec || !rec.blob) {
+      toast('هذا المرفق محفوظ على جهاز المدرسة الأصلي فقط (غير مضمّن في رابط المعاينة)', 'warn');
+      return;
+    }
+    const url = URL.createObjectURL(rec.blob);
+    const m = (mime || rec.mime || '').toLowerCase();
+    const n = (name || rec.name || '').toLowerCase();
+    let bodyHTML = '';
+    if (m.startsWith('image/') || /\.(png|jpe?g|gif|webp|svg|bmp)$/.test(n)) {
+      bodyHTML = `<img src="${url}" class="max-w-full max-h-[70vh] mx-auto rounded-lg shadow" alt="${esc(name)}">`;
+    } else if (m.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv)$/.test(n)) {
+      bodyHTML = `<video src="${url}" controls autoplay class="w-full max-h-[70vh] rounded-lg bg-black"></video>`;
+    } else if (m.startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/.test(n)) {
+      bodyHTML = `<div class="p-8 text-center"><audio src="${url}" controls class="w-full"></audio></div>`;
+    } else if (m.includes('pdf') || n.endsWith('.pdf')) {
+      bodyHTML = `<iframe src="${url}" class="w-full h-[70vh] rounded-lg border"></iframe>`;
+    } else {
+      bodyHTML = `<div class="p-8 text-center space-y-3"><p class="text-sm font-bold text-[#0F3D37]">لا تتوفر معاينة مباشرة داخل المتصفح لهذا النوع من الملفات.</p><a href="${url}" download="${esc(name)}" class="btn-primary">تحميل الملف (${esc(name)})</a></div>`;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.id = 'file-preview-overlay';
+    wrap.className = 'modal-backdrop';
+    wrap.style.zIndex = '90';
+    wrap.onclick = e => { if (e.target === wrap) { URL.revokeObjectURL(url); wrap.remove(); } };
+    wrap.innerHTML = `<div class="modal-panel max-w-4xl p-4">
+      <div class="flex items-center justify-between border-b pb-2.5 mb-3">
+        <div class="font-bold text-sm text-[#0F3D37] truncate">${esc(name)}</div>
+        <div class="flex gap-2">
+          <a href="${url}" download="${esc(name)}" class="btn-soft text-xs py-1">تحميل</a>
+          <button id="close-prev-btn" class="btn-primary text-xs py-1">إغلاق</button>
+        </div>
+      </div>
+      ${bodyHTML}
+    </div>`;
+    document.body.appendChild(wrap);
+    wrap.querySelector('#close-prev-btn').onclick = () => { URL.revokeObjectURL(url); wrap.remove(); };
+  } catch (e) {
+    toast('تعذر فتح المرفق', 'error');
+  }
+}
+
+async function downloadAttachment(attId, name) {
+  try {
+    const rec = await idbGetFile(attId);
+    if (!rec || !rec.blob) { toast('الملف غير متاح محلياً في هذا الجهاز', 'warn'); return; }
+    const url = URL.createObjectURL(rec.blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    toast('تعذر تحميل الملف', 'error');
+  }
+}
+
+async function removeAttachment(code, evId, attId) {
+  if (isReadonly) return;
+  const ind = state.indicators.find(i => i.code === code);
+  const ev = ind?.evidences?.find(e => e.id === evId);
+  if (!ev) return;
+  try { await idbDeleteFile(attId); } catch (e) {}
+  ev.attachments = (ev.attachments || []).filter(a => a.id !== attId);
+  saveState();
+  openIndicatorModal(code);
+  toast('تم حذف المرفق');
+}
+
+function closeModal() {
+  document.getElementById('modal-root').classList.add('hidden');
+  document.getElementById('modal-root').innerHTML = '';
+  if (state.activeView === 'indicators') renderIndicatorsView(document.getElementById('view-container'));
+  else if (state.activeView === 'dashboard') renderDashboard(document.getElementById('view-container'));
+  else if (state.activeView === 'strength') renderStrengthView(document.getElementById('view-container'));
+}
+function updateIndField(code, field, val, refresh) {
+  if (isReadonly) return;
+  const ind = state.indicators.find(i => i.code === code);
+  if (!ind) return;
+  ind[field] = val;
+  saveState();
+  if (refresh) openIndicatorModal(code);
+  toast('تم تحديث المؤشر');
+}
+function updateEvidenceField(code, evId, field, val) {
+  if (isReadonly) return;
+  const ev = state.indicators.find(i => i.code === code)?.evidences?.find(e => e.id === evId);
+  if (!ev) return;
+  ev[field] = val;
+  saveState();
+}
+function changeEvidenceType(code, evId, typeId) {
+  if (isReadonly) return;
+  const ev = state.indicators.find(i => i.code === code)?.evidences?.find(e => e.id === evId);
+  if (!ev) return;
+  ev.typeId = typeId; ev.rubric = defaultRubricForType(typeId);
+  saveState(); openIndicatorModal(code);
+}
+function updateRubricSlider(code, evId, key, val, max) {
+  if (isReadonly) return;
+  const ev = state.indicators.find(i => i.code === code)?.evidences?.find(e => e.id === evId);
+  if (!ev) return;
+  ev.rubric[key] = Number(val);
+  const lbl = document.getElementById(`lbl-${evId}-${key}`);
+  if (lbl) lbl.textContent = `${val}/${max}`;
+  saveState();
+}
+function addNewEvidence(code) {
+  if (isReadonly) return;
+  const ind = state.indicators.find(i => i.code === code);
+  if (!ind) return;
+  ind.evidences.push({
+    id: `${code}-EV${Date.now().toString().slice(-4)}`,
+    title: 'شاهد إضافي للمؤشر ' + code,
+    typeId: 'quant_report', status: 'غير مبدوء', owner: ind.owner || '', date: '', link: '',
+    goal: '', procedure: '', impact: '', recommendations: '', attachments: [],
+    rubric: defaultRubricForType('quant_report')
+  });
+  saveState(); openIndicatorModal(code); toast('تمت إضافة شاهد جديد');
+}
+function deleteEvidence(code, evId) {
+  if (isReadonly) return;
+  const ind = state.indicators.find(i => i.code === code);
+  if (!ind || ind.evidences.length <= 1) { toast('يجب إبقاء شاهد واحد على الأقل لكل مؤشر', 'warn'); return; }
+  ind.evidences = ind.evidences.filter(e => e.id !== evId);
+  saveState(); openIndicatorModal(code); toast('تم حذف الشاهد');
+}
+
+// ==================== 3. STRENGTH VIEW ====================
+function renderStrengthView(root) {
+  const allEv = getActiveIndicators().flatMap(ind => (ind.evidences || []).map(ev => ({ ind, ev, score: calcRubricTotal(ev.rubric) })));
+  const weakest = [...getActiveIndicators()].map(ind => ({ ind, str: getIndicatorStrength(ind) })).sort((a, b) => a.str - b.str).slice(0, 12);
+  root.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 mb-5">
+      ${EVIDENCE_TYPES.map(t => {
+        const count = allEv.filter(x => x.ev.typeId === t.id).length;
+        return `<div class="card p-4" style="border-right:4px solid ${t.color}">
+          <div class="flex items-start justify-between gap-2 mb-2"><h4 class="font-bold text-sm">${esc(t.name)}</h4><span class="pill border shrink-0" style="color:${t.color};border-color:${t.color}40;background:${t.color}12">${t.baseScore}%</span></div>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-2"><div class="h-full rounded-full" style="width:${t.baseScore}%;background:${t.color}"></div></div>
+          <p class="text-xs text-[#5B6E6B] mb-2">${esc(t.note)}</p>
+          <div class="flex justify-between text-[11.5px] font-bold"><span style="color:${t.color}">${esc(t.level)}</span><span>${count} شاهداً</span></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="card p-5 mb-5">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-3">معيار تقييم قوة الشواهد المعتمد (V1.3.6 — 100 نقطة)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${V136_RUBRIC.map(r => `<div class="bg-[#F6FAF9] border border-[#DCE6E3] rounded-xl p-3.5"><div class="flex justify-between mb-1"><span class="font-bold text-sm">${esc(r.label)}</span><span class="pill bg-teal-700 text-white">${r.max}</span></div><p class="text-xs text-[#5B6E6B]">${esc(r.desc)}</p></div>`).join('')}
+      </div>
+    </div>
+    <div class="card p-5">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-3">المؤشرات ذات الأولوية في تعزيز الشواهد</h3>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-right">
+        <thead><tr class="bg-[#F2F7F5] text-[#0F3D37] text-xs"><th class="p-2.5">الرمز</th><th class="p-2.5">المجال</th><th class="p-2.5">المؤشر</th><th class="p-2.5">متوسط القوة</th><th class="p-2.5">التصنيف</th><th class="p-2.5">إجراء</th></tr></thead>
+        <tbody class="divide-y divide-[#E7EFEC]">
+          ${weakest.map(({ ind, str }) => {
+            const sm = strengthLabel(str);
+            return `<tr><td class="p-2.5 font-bold">${esc(ind.code)}</td><td class="p-2.5 text-xs">${esc(ind.domain)}</td><td class="p-2.5 text-xs">${esc(ind.text)}</td><td class="p-2.5 font-bold" style="color:${sm.color}">${str}%</td><td class="p-2.5"><span class="pill border ${sm.cls}">${sm.label}</span></td><td class="p-2.5"><button onclick="openIndicatorModal('${esc(ind.code)}')" class="btn-soft text-xs py-1 px-2.5">فتح</button></td></tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+// ==================== 4. UNIFIED TEMPLATES ====================
+let activeTemplateId = 'قالب (1)';
+function renderTemplatesView(root) {
+  const tpl = UNIFIED_TEMPLATES.find(t => t.id === activeTemplateId) || UNIFIED_TEMPLATES[0];
+  const draft = state.templateDrafts[tpl.id] || {};
+  const dis = isReadonly ? 'disabled' : '';
+  root.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-4 space-y-2.5">
+      ${UNIFIED_TEMPLATES.map(t => `<button onclick="selectTemplate('${esc(t.id)}')" class="w-full text-right card p-3.5 ${t.id===tpl.id?'ring-2 ring-teal-700 bg-teal-50/50':''}">
+        <div class="flex items-start gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background:${t.color}"><i data-lucide="${t.icon}" class="w-5 h-5"></i></div>
+        <div><div class="text-xs font-bold" style="color:${t.color}">${esc(t.id)}</div><div class="font-bold text-sm">${esc(t.title)}</div><div class="text-[11px] text-[#5B6E6B]">${esc(t.subtitle)}</div></div></div>
+      </button>`).join('')}
+    </div>
+    <div class="lg:col-span-8 card p-5">
+      <div class="border-b-2 border-[#0F4C45] pb-3.5 mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs text-[#5B6E6B]">${esc(state.school.ministry||'وزارة التعليم')} / ${esc(state.school.admin||'الإدارة التعليمية')}</div>
+          <div class="text-lg font-bold text-[#0F4C45]">${esc(state.school.name||'اسم المدرسة')} — ${esc(tpl.title)}</div>
+          <div class="text-xs text-[#A97926] font-bold">${AUTHOR_CREDIT}</div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="exportTemplateWord('${esc(tpl.id)}')" class="btn-soft text-xs">Word</button>
+          <button onclick="printTemplatePDF('${esc(tpl.id)}')" class="btn-primary text-xs">PDF</button>
+        </div>
+      </div>
+      <div class="space-y-3">
+        ${tpl.fields.map((lbl, idx) => `<div><label class="block text-xs font-bold text-[#0F3D37] mb-1">${idx+1}. ${esc(lbl)}</label><textarea ${dis} rows="2" class="input-field text-sm" placeholder="اكتب هنا..." oninput="saveTemplateField('${esc(tpl.id)}',${idx},this.value)">${esc(draft[idx]||'')}</textarea></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+function selectTemplate(id) { activeTemplateId = id; renderTemplatesView(document.getElementById('view-container')); if (window.lucide) lucide.createIcons(); }
+function saveTemplateField(tplId, idx, val) { if (isReadonly) return; if (!state.templateDrafts[tplId]) state.templateDrafts[tplId] = {}; state.templateDrafts[tplId][idx] = val; saveState(); }
+
+// ==================== 5. CENTRAL DOCS & TEAM ====================
+function renderDocsView(root) {
+  const owners = [...new Set(getActiveIndicators().map(i => i.owner).filter(Boolean))];
+  const dis = isReadonly ? 'disabled' : '';
+  root.innerHTML = `
+    <div class="card p-5 mb-5">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-3">جرد الوثائق المركزية ذات الأثر الأعلى (12 وثيقة)</h3>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-right">
+        <thead><tr class="bg-[#0F4C45] text-white text-xs"><th class="p-2.5">م</th><th class="p-2.5">الوثيقة</th><th class="p-2.5">المؤشرات المرتبطة</th><th class="p-2.5">المسؤول</th><th class="p-2.5">الحالة</th><th class="p-2.5">الرابط</th></tr></thead>
+        <tbody class="divide-y divide-[#E7EFEC]">
+          ${state.centralDocs.map((d, idx) => `<tr><td class="p-2.5 font-bold">${esc(d.id)}</td><td class="p-2.5 font-bold text-[#0F3D37]">${esc(d.name)}</td><td class="p-2.5 text-xs text-teal-800">${esc(d.indicators)}</td><td class="p-2.5 text-xs">${esc(d.owner)}</td>
+          <td class="p-2.5"><select ${dis} class="input-field text-xs py-1 min-w-[100px]" onchange="updateCentralDoc(${idx},'status',this.value)">${STATUS_OPTIONS.map(s=>`<option ${d.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+          <td class="p-2.5"><input ${dis} class="input-field text-xs py-1 min-w-[130px]" value="${esc(d.link)}" placeholder="رابط الحفظ" onchange="updateCentralDoc(${idx},'link',this.value)"></td></tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card p-5">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-3">توزيع المؤشرات الـ 52 على فريق التميز</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${owners.map(o => {
+          const items = getActiveIndicators().filter(i => i.owner === o);
+          const comp = items.filter(i => i.status === 'مكتمل').length;
+          const pct = items.length ? Math.round((comp / items.length) * 100) : 0;
+          return `<div class="bg-[#F6FAF9] border border-[#DCE6E3] rounded-xl p-3.5"><div class="flex justify-between font-bold text-sm mb-1.5"><span>${esc(o)}</span><span class="pill bg-teal-700 text-white">${items.length}</span></div><div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-1"><div class="h-full bg-emerald-600" style="width:${pct}%"></div></div><div class="text-xs text-[#5B6E6B]">مكتمل: ${comp} (${pct}%)</div></div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+function updateCentralDoc(idx, field, val) { if (isReadonly) return; state.centralDocs[idx][field] = val; saveState(); toast('تم تحديث الوثيقة'); }
+
+// ==================== 6. IMPORT PDF / EXCEL ====================
+function renderImportView(root) {
+  root.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+      <div class="lg:col-span-2 card p-5">
+        <div class="flex flex-wrap justify-between gap-2 mb-3">
+          <div><h3 class="font-bold text-base text-[#0F3D37]">استيراد بيانات التقويم الذاتي والخارجي</h3><p class="text-xs text-[#5B6E6B]">يقرأ من Excel/CSV و PDF النصية مع معاينة قبل الاعتماد.</p></div>
+          <button onclick="downloadImportTemplate()" class="btn-soft text-xs"><i data-lucide="download" class="w-4 h-4 text-emerald-700"></i> قالب Excel جاهز</button>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button class="tab-chip ${state.importTarget==='self'?'active':''}" onclick="state.importTarget='self';renderImportView(document.getElementById('view-container'));if(window.lucide)lucide.createIcons();">التقويم الذاتي</button>
+          <button class="tab-chip ${state.importTarget==='external'?'active':''}" onclick="state.importTarget='external';renderImportView(document.getElementById('view-container'));if(window.lucide)lucide.createIcons();">التقويم الخارجي</button>
+          <button class="tab-chip ${state.importTarget==='both'?'active':''}" onclick="state.importTarget='both';renderImportView(document.getElementById('view-container'));if(window.lucide)lucide.createIcons();">تحديث شامل</button>
+        </div>
+        <div class="drop-zone p-8 text-center cursor-pointer" onclick="document.getElementById('import-file-input').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleImportDrop(event)">
+          <input id="import-file-input" type="file" accept=".xlsx,.xls,.csv,.pdf" class="hidden" onchange="handleImportFile(this.files[0])">
+          <i data-lucide="upload-cloud" class="w-10 h-10 text-teal-700 mx-auto mb-2"></i>
+          <div class="font-bold text-[#0F3D37]">اسحب ملف PDF أو Excel هنا أو اضغط للاختيار</div>
+        </div>
+      </div>
+      <div class="card p-5 bg-[#F8FBFA] text-xs text-[#465B57] space-y-2 leading-relaxed">
+        <div class="font-bold text-sm text-[#0F3D37]">ملاحظات القراءة</div>
+        <p>• يدعم رموز المؤشرات الرسمية (مثل 1-1-1-1) بجانب الدرجات (1–4) أو النسب المئوية أو المستويات.</p>
+        <p>• لا يتم تعديل أي مؤشر إلا بعد مراجعتك لجدول المعاينة والضغط على اعتماد.</p>
+      </div>
+    </div>
+    ${state.importPreview ? renderImportPreviewCard() : ''}
+  `;
+}
+function renderImportPreviewCard() {
+  const pv = state.importPreview;
+  return `<div class="card p-5 border-2 border-amber-400 bg-amber-50/30 mb-5">
+    <div class="flex flex-wrap justify-between gap-2 mb-3">
+      <h4 class="font-bold text-[#0F3D37]">معاينة: ${esc(pv.fileName)} (${pv.rows.length} مؤشر)</h4>
+      <div class="flex gap-2">
+        <button onclick="state.importPreview=null;renderImportView(document.getElementById('view-container'));" class="btn-soft text-xs">إلغاء</button>
+        <button onclick="applyImportPreview()" class="btn-primary text-xs">اعتماد وتطبيق</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto max-h-80 overflow-y-auto bg-white rounded-lg border"><table class="w-full text-xs text-right">
+      <thead class="bg-[#0F4C45] text-white sticky top-0"><tr><th class="p-2">اختيار</th><th class="p-2">الرمز</th><th class="p-2">المؤشر</th><th class="p-2">الدرجة</th><th class="p-2">الملاحظة</th></tr></thead>
+      <tbody class="divide-y">${pv.rows.map((r,i)=>`<tr><td class="p-2"><input type="checkbox" ${r.selected?'checked':''} onchange="state.importPreview.rows[${i}].selected=this.checked"></td><td class="p-2 font-bold">${esc(r.code)}</td><td class="p-2">${esc(r.text)}</td><td class="p-2">${r.score??'—'}</td><td class="p-2">${esc(r.note||'')}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </div>`;
+}
+function handleImportDrop(ev) { ev.preventDefault(); const f = ev.dataTransfer?.files?.[0]; if (f) handleImportFile(f); }
+function normalizeScore(val) {
+  const s = String(val || '').trim();
+  if (/تميز/.test(s)) return 4; if (/تقدم/.test(s)) return 3; if (/انطلاق/.test(s)) return 2; if (/تهيئة/.test(s)) return 1;
+  const pm = s.match(/(\d{1,3}(?:\.\d+)?)\s*%/);
+  if (pm) { const p = parseFloat(pm[1]); return p >= 90 ? 4 : p >= 75 ? 3 : p >= 55 ? 2 : 1; }
+  const n = parseFloat(s.replace(/[^\d.]/g, ''));
+  if (!isNaN(n)) { if (n >= 1 && n <= 4) return Math.round(n); if (n > 4 && n <= 100) return n >= 90 ? 4 : n >= 75 ? 3 : n >= 55 ? 2 : 1; }
+  return null;
+}
+async function handleImportFile(file) {
+  if (!file) return;
+  const name = file.name.toLowerCase();
+  try {
+    let found = [];
+    if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      wb.SheetNames.forEach(sn => {
+        XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' }).forEach(row => {
+          const joined = row.map(c => String(c || '')).join(' | ');
+          const m = joined.match(/\b([1-4]-[1-4]-[1-4]-\d{1,2})\b/);
+          if (m && !found.some(x => x.code === m[1])) {
+            const ind = state.indicators.find(i => i.code === m[1]);
+            if (ind) {
+              let score = null;
+              for (const c of row) { const cs = String(c||'').trim(); if (cs && cs !== m[1] && cs.length < 25) { const sc = normalizeScore(cs); if (sc !== null) { score = sc; break; } } }
+              found.push({ selected: true, code: m[1], text: ind.text, score, note: sn });
+            }
+          }
+        });
+      });
+    } else if (name.endsWith('.pdf') && window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      let txt = '';
+      for (let p = 1; p <= Math.min(pdf.numPages, 40); p++) {
+        const c = await (await pdf.getPage(p)).getTextContent();
+        txt += ' ' + c.items.map(it => it.str).join(' ');
+      }
+      const rx = /\b([1-4]-[1-4]-[1-4]-\d{1,2})\b/g; let m;
+      while ((m = rx.exec(txt)) !== null) {
+        if (found.some(x => x.code === m[1])) continue;
+        const ind = state.indicators.find(i => i.code === m[1]);
+        if (ind) {
+          const snip = txt.slice(Math.max(0, m.index - 35), m.index + 90).replace(/\s+/g, ' ');
+          found.push({ selected: true, code: m[1], text: ind.text, score: normalizeScore(snip.replace(m[1],'')), note: snip });
+        }
+      }
+    }
+    if (!found.length) { toast('لم يتم العثور على رموز مؤشرات داخل الملف', 'warn'); return; }
+    state.importPreview = { fileName: file.name, rows: found };
+    renderImportView(document.getElementById('view-container')); if (window.lucide) lucide.createIcons();
+    toast(`تم استخراج ${found.length} مؤشراً`);
+  } catch (e) { toast('خطأ في قراءة الملف', 'error'); }
+}
+function applyImportPreview() {
+  if (!state.importPreview) return;
+  let c = 0;
+  state.importPreview.rows.filter(r => r.selected).forEach(r => {
+    const ind = state.indicators.find(i => i.code === r.code);
+    if (!ind || r.score == null) return;
+    if (state.importTarget === 'self' || state.importTarget === 'both') ind.self_eval = r.score;
+    if (state.importTarget === 'external' || state.importTarget === 'both') ind.external_eval = r.score;
+    c++;
+  });
+  state.importPreview = null; saveState(); renderImportView(document.getElementById('view-container'));
+  toast(`تم تحديث ${c} مؤشراً`);
+}
+function downloadImportTemplate() {
+  const rows = [['الرمز','المجال','المؤشر','التقييم الذاتي','التقويم الخارجي','الحالة']];
+  state.indicators.forEach(i => rows.push([i.code, i.domain, i.text, i.self_eval??'', i.external_eval??'', i.status]));
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'التقويم');
+  XLSX.writeFile(wb, 'قالب_استيراد_التقويم_52.xlsx');
+}
+
+// ==================== 7. SHARE LINKS FOR EVALUATORS & ROYAL COMMISSION SCHOOLS ====================
+function getBaseUrl() {
+  return window.location.href.split('?')[0].split('#')[0];
+}
+
+function buildEvaluatorReadonlyLink() {
+  const compact = {
+    school: {
+      name: state.school.name, ministry: state.school.ministry, admin: state.school.admin,
+      principal: state.school.principal, coordinator: state.school.coordinator, year: state.school.year,
+      stage: state.school.stage, schoolType: state.school.schoolType, city: state.school.city
+    },
+    indicators: state.indicators.map(i => ({
+      c: i.code, s: i.status, se: i.self_eval, ee: i.external_eval, n: i.notes,
+      ev: (i.evidences || []).map(e => ({
+        t: e.title, y: e.typeId, st: e.status, d: e.date, l: e.link,
+        g: e.goal, p: e.procedure, i: e.impact, r: e.recommendations, rb: e.rubric
+      }))
+    }))
+  };
+  const encoded = encodeBase64Unicode(JSON.stringify(compact));
+  return `${getBaseUrl()}#mode=readonly&ro_data=${encoded}`;
+}
+
+function buildSchoolWorkspaceLink(slug, schoolName) {
+  const cleanSlug = encodeURIComponent(String(slug || '').trim().replace(/\s+/g, '-') || 'school');
+  const cleanName = encodeURIComponent(String(schoolName || '').trim());
+  return `${getBaseUrl()}?school=${cleanSlug}&name=${cleanName}`;
+}
+
+function copyText(txt, msg = 'تم نسخ الرابط بنجاح') {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+  } else fallbackCopy(txt, msg);
+}
+function fallbackCopy(txt, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(msg); } catch (e) { toast('انسخ الرابط يدوياً من الحقل', 'warn'); }
+  document.body.removeChild(ta);
+}
+
+function renderShareView(root) {
+  const evalLink = buildEvaluatorReadonlyLink();
+  const dir = state.schoolDirectory || [];
+
+  root.innerHTML = `
+    <!-- 1. Evaluator Read-Only Link -->
+    <div class="card p-5 mb-5" style="border-top:4px solid #3730A3">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div>
+          <h3 class="font-bold text-base text-[#0F3D37] flex items-center gap-2">
+            <i data-lucide="eye" class="w-5 h-5 text-indigo-700"></i> رابط معاينة للمقيمين الخارجيين (مشاهدة فقط)
+          </h3>
+          <p class="text-xs text-[#5B6E6B] mt-0.5">يفتح للمقيم نسخة <strong>للقراءة فقط</strong> من بيانات مدرستك ومؤشراتها وشواهدها دون السماح بأي تعديل أو حذف أو رفع.</p>
+        </div>
+        <button onclick="exportReadonlyHTMLPackage()" class="btn-gold text-xs"><i data-lucide="globe" class="w-4 h-4"></i> تصدير ملف HTML للمقيم (مشاهدة فقط)</button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="eval-ro-link" type="text" readonly class="input-field text-xs bg-indigo-50/40" value="${esc(evalLink)}">
+        <button onclick="copyText(document.getElementById('eval-ro-link').value, 'تم نسخ رابط معاينة المقيم')" class="btn-primary text-xs shrink-0"><i data-lucide="copy" class="w-4 h-4"></i> نسخ الرابط</button>
+      </div>
+      <div class="text-[11px] text-[#5B6E6B] mt-2">
+        💡 ملاحظة: الملفات المرفقة الكبيرة (مثل الفيديو) تُحفظ محلياً في جهاز المدرسة؛ لإظهارها للمقيم عن بُعد يُفضّل وضع رابطها السحابي (OneDrive/Drive) بجانب المرفق.
+      </div>
+    </div>
+
+    <!-- 2. Royal Commission Schools Unified Link Generator -->
+    <div class="card p-5 mb-5 gold-border-top">
+      <h3 class="font-bold text-base text-[#0F3D37] flex items-center gap-2 mb-1">
+        <i data-lucide="building-2" class="w-5 h-5 text-amber-600"></i> توزيع الروابط الموحدة لمدارس الهيئة الملكية
+      </h3>
+      <p class="text-xs text-[#5B6E6B] mb-4">يحصل كل مدرسة على رابط مستقل بنفس التصميم الموحد بحيث تُحفظ بيانات كل مدرسة وملفاتها بمعزل تام عن الأخرى.</p>
+
+      ${!isReadonly ? `<div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-4">
+        <input id="new-school-name" class="input-field text-sm md:col-span-6" placeholder="اسم المدرسة (مثال: مدرسة الفاروق الابتدائية)">
+        <input id="new-school-slug" class="input-field text-sm md:col-span-4" placeholder="معرّف الرابط بالإنجليزية (مثال: farooq-elem)">
+        <button onclick="addSchoolToDirectory()" class="btn-primary text-xs md:col-span-2"><i data-lucide="plus" class="w-4 h-4"></i> إضافة وإنشاء رابط</button>
+      </div>` : ''}
+
+      ${dir.length === 0
+        ? `<div class="bg-[#F6FAF9] border border-[#DCE6E3] rounded-xl p-6 text-center text-sm text-[#5B6E6B]">أضف أسماء مدارس الهيئة الملكية أعلاه لتوليد روابط موحدة مستقلة لكل مدرسة فوراً.</div>`
+        : `<div class="overflow-x-auto">
+            <table class="w-full text-xs text-right">
+              <thead><tr class="bg-[#0F4C45] text-white"><th class="p-2.5">المدرسة</th><th class="p-2.5">المعرّف</th><th class="p-2.5">الرابط المستقل للمدرسة</th><th class="p-2.5">إجراءات</th></tr></thead>
+              <tbody class="divide-y divide-[#E7EFEC]">
+                ${dir.map((sc, idx) => {
+                  const link = buildSchoolWorkspaceLink(sc.slug, sc.name);
+                  return `<tr>
+                    <td class="p-2.5 font-bold">${esc(sc.name)}</td>
+                    <td class="p-2.5 font-mono text-teal-800">${esc(sc.slug)}</td>
+                    <td class="p-2.5 max-w-xs truncate text-[#5B6E6B]" title="${esc(link)}">${esc(link)}</td>
+                    <td class="p-2.5 whitespace-nowrap flex gap-1.5">
+                      <button onclick="copyText('${esc(link)}','تم نسخ رابط ${esc(sc.name)}')" class="btn-soft text-xs py-1 px-2">نسخ</button>
+                      <button onclick="copySchoolInvite('${esc(sc.name)}','${esc(link)}')" class="btn-gold text-xs py-1 px-2">نسخ رسالة الدعوة</button>
+                      ${!isReadonly ? `<button onclick="removeSchoolFromDirectory(${idx})" class="p-1 rounded text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <button onclick="exportSchoolLinksExcel()" class="btn-soft text-xs"><i data-lucide="sheet" class="w-4 h-4 text-emerald-700"></i> تصدير جدول الروابط إلى Excel</button>
+          </div>`}
+    </div>
+
+    <!-- 3. Temporary Hosting Guide -->
+    <div class="card p-5 bg-[#F6FAF9]">
+      <h4 class="font-bold text-sm text-[#0F3D37] flex items-center gap-2 mb-2">
+        <i data-lucide="cloud" class="w-4 h-4 text-teal-700"></i> خطوات الاستضافة المؤقتة السريعة لتفعيل الروابط عبر الإنترنت (خلال دقيقة)
+      </h4>
+      <ol class="text-xs text-[#465B57] list-decimal pr-5 space-y-1.5 leading-relaxed">
+        <li>احفظ ملف الموقع الموحد (<code>منصة_الاعتماد_المدرسي_الهيئة_الملكية_v2.html</code>) وغيّر اسمه إلى <strong><code>index.html</code></strong> داخل مجلد جديد.</li>
+        <li>ارفع المجلد بسحبه مباشرة إلى خدمة استضافة مجانية فورية مثل <strong>Netlify Drop</strong> أو <strong>GitHub Pages</strong> أو <strong>Cloudflare Pages</strong> (أو خادم الهيئة الملكية الداخلي).</li>
+        <li>افتح الرابط العام الناتج (<code>https://...</code>)، ثم انتقل إلى هذه الصفحة لتوليد وإرسال روابط المدارس والمقيمين بنفس النطاق الرسمي الموحّد.</li>
+      </ol>
+      <div class="text-[11px] font-bold text-[#A97926] mt-3 pt-2 border-t border-[#DCE6E3]">${AUTHOR_CREDIT}</div>
+    </div>
+  `;
+}
+
+function addSchoolToDirectory() {
+  const name = (document.getElementById('new-school-name')?.value || '').trim();
+  let slug = (document.getElementById('new-school-slug')?.value || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+  if (!name) { toast('أدخل اسم المدرسة أولاً', 'warn'); return; }
+  if (!slug) slug = 'rc-school-' + (state.schoolDirectory.length + 1);
+  if (!state.schoolDirectory) state.schoolDirectory = [];
+  state.schoolDirectory.push({ name, slug });
+  saveState();
+  renderShareView(document.getElementById('view-container')); if (window.lucide) lucide.createIcons();
+  toast(`تم إنشاء الرابط المستقل لـ ${name}`);
+}
+function removeSchoolFromDirectory(idx) {
+  state.schoolDirectory.splice(idx, 1); saveState();
+  renderShareView(document.getElementById('view-container')); if (window.lucide) lucide.createIcons();
+}
+function copySchoolInvite(name, link) {
+  const msg = `السلام عليكم ورحمة الله وبركاته،\nتحية طيبة لإدارة ${name} الموقرة،\nنرفق لكم الرابط الموحد الخاص بمدرستكم على منصة أدلة وشواهد الاعتماد المدرسي (52 مؤشراً) لتعبئة البيانات وإرفاق الشواهد:\n${link}\n\n${AUTHOR_CREDIT}`;
+  copyText(msg, 'تم نسخ رسالة الدعوة والرابط');
+}
+function exportSchoolLinksExcel() {
+  const rows = [['اسم المدرسة','المعرّف','الرابط المستقل للمدرسة','المعد والمصمم']];
+  (state.schoolDirectory||[]).forEach(sc => rows.push([sc.name, sc.slug, buildSchoolWorkspaceLink(sc.slug, sc.name), AUTHOR_CREDIT]));
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'روابط_المدارس');
+  XLSX.writeFile(wb, 'روابط_مدارس_الهيئة_الملكية_الاعتماد.xlsx');
+}
+function exportReadonlyHTMLPackage() {
+  const doc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>نسخة معاينة المقيم (مشاهدة فقط) — ${esc(state.school.name||'الاعتماد المدرسي')}</title>
+    <style>*{font-family:'Calibri','Segoe UI',Tahoma,Arial,sans-serif;box-sizing:border-box}body{background:#F4F7F6;margin:0;padding:20px}.ro-tag{background:#3730A3;color:#fff;padding:8px 16px;border-radius:10px;text-align:center;font-weight:bold;margin-bottom:14px}.wrap{max-width:1100px;margin:0 auto;background:#fff;padding:26px;border-radius:16px;box-shadow:0 8px 28px rgba(15,76,69,.09)}@media print{body{background:#fff;padding:0}.wrap{box-shadow:none}.ro-tag{display:none}}</style>
+    </head><body><div class="wrap"><div class="ro-tag">وضع معاينة المقيم الخارجي — مشاهدة فقط (للقراءة دون تعديل)</div>${buildReportHTMLBody()}</div></body></html>`;
+  const safe = (state.school.name || 'مدرسة').replace(/\s+/g, '_');
+  downloadBlob(doc, `معاينة_المقيم_مشاهدة_فقط_${safe}.html`, 'text/html;charset=utf-8');
+  toast('تم تصدير نسخة HTML للمقيم (مشاهدة فقط)');
+}
+
+// ==================== 8. SCHOOL PROFILE (BLANK BY DEFAULT) ====================
+function renderSchoolView(root) {
+  const s = state.school;
+  const dis = isReadonly ? 'disabled' : '';
+  root.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <div class="lg:col-span-2 card p-5 md:p-6">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-1">بيانات المدرسة والهوية الرسمية</h3>
+      <p class="text-xs text-[#5B6E6B] mb-4">النسخة الافتراضية مفرغة البيانات — املأ الحقول الخاصة بمدرستك لتظهر تلقائياً في الموقع وكافة المخرجات.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">اسم المدرسة</label><input ${dis} class="input-field" placeholder="أدخل اسم المدرسة..." value="${esc(s.name)}" oninput="updateSchool('name',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">مدير / مديرة المدرسة</label><input ${dis} class="input-field" placeholder="الاسم الثلاثي..." value="${esc(s.principal)}" oninput="updateSchool('principal',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">الوزارة / الجهة المرجعية</label><input ${dis} class="input-field" placeholder="مثال: وزارة التعليم" value="${esc(s.ministry)}" oninput="updateSchool('ministry',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">إدارة التعليم / الهيئة</label><input ${dis} class="input-field" placeholder="مثال: إدارة التعليم العام بالهيئة الملكية بالجبيل" value="${esc(s.admin)}" oninput="updateSchool('admin',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">منسق التميز والجودة</label><input ${dis} class="input-field" placeholder="الاسم..." value="${esc(s.coordinator)}" oninput="updateSchool('coordinator',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">الرقم الوزاري</label><input ${dis} class="input-field" value="${esc(s.schoolId)}" oninput="updateSchool('schoolId',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">العام الدراسي</label><input ${dis} class="input-field" placeholder="مثال: 1448هـ" value="${esc(s.year)}" oninput="updateSchool('year',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">المرحلة الدراسية</label><input ${dis} class="input-field" placeholder="ابتدائية / متوسطة / ثانوية" value="${esc(s.stage)}" oninput="updateSchool('stage',this.value)"></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">نوع المدرسة (يحدّد عدد المؤشرات تلقائياً)</label><select ${dis} class="input-field font-bold" onchange="setSchoolType(this.value)"><option value="أهلية" ${isPrivateSchool()?'selected':''}>أهلية (52 مؤشراً — 49 عام + 3 خاص بالأهلية *)</option><option value="حكومية" ${!isPrivateSchool()?'selected':''}>حكومية (49 مؤشراً عاماً فقط)</option></select></div>
+        <div><label class="block text-xs font-bold text-[#465B57] mb-1">المدينة</label><input ${dis} class="input-field" placeholder="مثال: الجبيل الصناعية" value="${esc(s.city)}" oninput="updateSchool('city',this.value)"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">عدد الطلاب</label><input ${dis} type="number" class="input-field" value="${esc(s.students)}" oninput="updateSchool('students',this.value)"></div>
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">عدد الفصول</label><input ${dis} type="number" class="input-field" value="${esc(s.classrooms)}" oninput="updateSchool('classrooms',this.value)"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">عدد المعلمين</label><input ${dis} type="number" class="input-field" value="${esc(s.teachers)}" oninput="updateSchool('teachers',this.value)"></div>
+          <div><label class="block text-xs font-bold text-[#465B57] mb-1">عدد الإداريين</label><input ${dis} type="number" class="input-field" value="${esc(s.admins)}" oninput="updateSchool('admins',this.value)"></div>
+        </div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-[#465B57] mb-1">رؤية المدرسة</label><textarea ${dis} rows="2" class="input-field" placeholder="اكتب رؤية المدرسة..." oninput="updateSchool('vision',this.value)">${esc(s.vision)}</textarea></div>
+        <div class="md:col-span-2"><label class="block text-xs font-bold text-[#465B57] mb-1">رسالة المدرسة</label><textarea ${dis} rows="2" class="input-field" placeholder="اكتب رسالة المدرسة..." oninput="updateSchool('mission',this.value)">${esc(s.mission)}</textarea></div>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div class="card p-5 text-center">
+        <h4 class="font-bold text-sm text-[#0F3D37] mb-3">شعار المدرسة</h4>
+        <div class="w-32 h-32 mx-auto rounded-2xl border-2 border-dashed border-[#A6C4BC] bg-[#F6FAF9] flex items-center justify-center overflow-hidden mb-3">
+          ${s.logoDataUrl ? `<img src="${s.logoDataUrl}" class="w-full h-full object-contain p-1">` : `<i data-lucide="image-plus" class="w-10 h-10 text-teal-600/60"></i>`}
+        </div>
+        ${!isReadonly ? `<input id="logo-upload-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this.files[0])">
+        <button onclick="document.getElementById('logo-upload-input').click()" class="btn-primary text-xs">رفع شعار</button>` : ''}
+      </div>
+      <div class="card p-5 bg-[#0F4C45] text-white text-center">
+        <div class="text-xs text-amber-300 font-bold mb-2">معاينة الترويسة</div>
+        <div class="text-xs opacity-85" id="prev-ministry">${esc(s.ministry||'الوزارة')}</div>
+        <div class="text-xs opacity-85" id="prev-admin">${esc(s.admin||'الإدارة التعليمية')}</div>
+        <div class="text-lg font-bold text-amber-300 my-1" id="prev-name">${esc(s.name||'اسم المدرسة')}</div>
+        <div class="text-xs" id="prev-principal">مدير المدرسة: ${esc(s.principal||'—')}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function updateSchool(field, val) {
+  if (isReadonly) return;
+  state.school[field] = val; saveState();
+  const map = { ministry:'prev-ministry', admin:'prev-admin', name:'prev-name' };
+  if (map[field] && document.getElementById(map[field])) document.getElementById(map[field]).textContent = val || '—';
+  if (field === 'principal' && document.getElementById('prev-principal')) document.getElementById('prev-principal').textContent = 'مدير المدرسة: ' + (val || '—');
+}
+function handleLogoUpload(file) {
+  if (!file || isReadonly) return;
+  const r = new FileReader();
+  r.onload = e => { state.school.logoDataUrl = e.target.result; saveState(); renderSchoolView(document.getElementById('view-container')); if (window.lucide) lucide.createIcons(); toast('تم رفع الشعار'); };
+  r.readAsDataURL(file);
+}
+
+// ==================== 9. EXPORTS HUB ====================
+function renderExportsView(root) {
+  const st = computeStats();
+  root.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+    <div class="card p-5 gold-border-top flex flex-col">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-1">Excel متكامل (.xlsx)</h3>
+      <p class="text-xs text-[#5B6E6B] mb-4 flex-1">لوحة القيادة + بيانات المدرسة + الـ 52 مؤشراً + جميع الشواهد (${st.evidenceCount}) وأسماء المرفقات والتوقيع باسم المعد.</p>
+      <button onclick="exportExcel()" class="btn-primary w-full">تحميل Excel (.xlsx)</button>
+    </div>
+    <div class="card p-5 flex flex-col" style="border-top:3px solid #2563EB">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-1">Word رسمي (.doc)</h3>
+      <p class="text-xs text-[#5B6E6B] mb-4 flex-1">تنسيق RTL احترافي بخط Calibri مع الترويسة والشواهد والمرفقات واعتماد المدير وتوقيع المعد.</p>
+      <button onclick="exportWord()" class="btn-primary w-full" style="background:linear-gradient(135deg,#1D4ED8,#2563EB)">تحميل Word (.doc)</button>
+    </div>
+    <div class="card p-5 flex flex-col" style="border-top:3px solid #DC2626">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-1">PDF تنفيذي (A4)</h3>
+      <p class="text-xs text-[#5B6E6B] mb-4 flex-1">نسخة طباعة عالية الجودة بخط عربي سليم 100% وتذييل باسم الأستاذ بشير بن خشمان الشلاقي.</p>
+      <button onclick="exportPDF()" class="btn-primary w-full" style="background:linear-gradient(135deg,#B91C1C,#DC2626)">إنشاء وطباعة PDF</button>
+    </div>
+    <div class="card p-5 flex flex-col" style="border-top:3px solid #C8963E">
+      <h3 class="font-bold text-base text-[#0F3D37] mb-1">HTML مستقل + نسخة مقيم</h3>
+      <p class="text-xs text-[#5B6E6B] mb-4 flex-1">ملف ويب أنيق للمشاركة الفورية أو العرض على المقيمين الخارجيين بوضع القراءة فقط.</p>
+      <div class="flex gap-2">
+        <button onclick="exportHTMLReport()" class="btn-gold flex-1 text-xs">تقرير HTML</button>
+        <button onclick="exportReadonlyHTMLPackage()" class="btn-soft flex-1 text-xs">نسخة المقيم (قراءة فقط)</button>
+      </div>
+    </div>
+  </div>
+  ${!isReadonly ? `<div class="card p-5 flex flex-wrap items-center justify-between gap-3">
+    <div><h4 class="font-bold text-sm text-[#0F3D37]">نسخ احتياطي واستعادة (JSON)</h4><p class="text-xs text-[#5B6E6B]">حفظ/استعادة بيانات المدرسة (النصوص والروابط والتقييمات).</p></div>
+    <div class="flex gap-2">
+      <button onclick="exportBackupJSON()" class="btn-soft text-xs">حفظ JSON</button>
+      <input id="json-restore-input" type="file" accept=".json" class="hidden" onchange="importBackupJSON(this.files[0])">
+      <button onclick="document.getElementById('json-restore-input').click()" class="btn-soft text-xs">استعادة</button>
+      <button onclick="resetAllData()" class="btn-soft text-xs text-rose-700 border-rose-200">تفريغ البيانات</button>
+    </div>
+  </div>` : ''}`;
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportExcel() {
+  if (!window.XLSX) { toast('مكتبة Excel غير متاحة', 'error'); return; }
+  const st = computeStats();
+  const wb = XLSX.utils.book_new();
+  const dashRows = [
+    ['لوحة قيادة الاعتماد المدرسي (52 مؤشراً) — خط Calibri'],
+    [AUTHOR_CREDIT],
+    ['المدرسة', state.school.name || 'غير محدد', 'مدير المدرسة', state.school.principal || '', 'العام', state.school.year || ''],
+    ['الجاهزية العامة', st.readiness+'%', 'المكتمل', st.completed, 'قوة الشواهد', st.avgStrength+'/100'],
+    [],
+    ['المجال','الوزن','المؤشرات','مكتمل','قيد الإعداد','ناقص','غير مبدوء','الجاهزية %','قوة الشواهد %','الذاتي','الخارجي']
+  ];
+  st.domainStats.forEach(d => dashRows.push([d.name, Math.round(d.weight*100)+'%', d.count, d.completed, d.inProgress, d.missing, d.notStarted, d.readiness+'%', d.avgStrength+'%', d.selfAvg||'', d.extAvg||'']));
+  dashRows.push([], [AUTHOR_CREDIT]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(dashRows), 'لوحة_القيادة');
+
+  const s = state.school;
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([
+    ['البند','القيمة'], ['اسم المدرسة', s.name], ['الوزارة', s.ministry], ['الإدارة', s.admin],
+    ['مدير المدرسة', s.principal], ['منسق التميز', s.coordinator], ['العام', s.year], ['المرحلة', s.stage],
+    ['النوع', s.schoolType], ['المدينة', s.city], ['الطلاب', s.students], ['المعلمون', s.teachers],
+    ['الإداريون', s.admins], ['الفصول', s.classrooms], ['الرؤية', s.vision], ['الرسالة', s.mission],
+    [], [AUTHOR_CREDIT]
+  ]), 'بيانات_المدرسة');
+
+  const indRows = [['الرمز','المجال','المعيار','نص المؤشر','التصنيف','الحالة','الذاتي','الخارجي','قوة الشواهد %','المسؤول','عدد المرفقات']];
+  getActiveIndicators().forEach(i => indRows.push([i.code, i.domain, i.standard, i.text, i.category, i.status, i.self_eval??'', i.external_eval??'', getIndicatorStrength(i), i.owner, (i.evidences||[]).reduce((sum,e)=>sum+((e.attachments||[]).length),0)]));
+  indRows.push([], [AUTHOR_CREDIT]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(indRows), 'المؤشرات_52');
+
+  const evRows = [['رمز المؤشر','عنوان الشاهد','الحالة','القوة','الهدف','الإجراء','الأثر','التوصيات','أسماء المرفقات','الرابط']];
+  getActiveIndicators().forEach(i => (i.evidences||[]).forEach(e => evRows.push([i.code, e.title, e.status, calcRubricTotal(e.rubric), e.goal, e.procedure, e.impact, e.recommendations, (e.attachments||[]).map(a=>a.name).join('، '), e.link])));
+  evRows.push([], [AUTHOR_CREDIT]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(evRows), 'الشواهد_والمرفقات');
+
+  const safe = (state.school.name || 'نموذج_موحد').replace(/\s+/g, '_');
+  XLSX.writeFile(wb, `الاعتماد_المدرسي_${safe}.xlsx`);
+  toast('تم تصدير ملف Excel بنجاح');
+}
+
+function buildReportHTMLBody() {
+  const st = computeStats();
+  const s = state.school;
+  const logoHtml = s.logoDataUrl ? `<img src="${s.logoDataUrl}" style="height:64px;max-width:90px;object-fit:contain;" />` : '';
+  return `<div style="direction:rtl;text-align:right;font-family:'Calibri','Segoe UI',Tahoma,Arial,sans-serif;color:#172321;">
+    <table style="width:100%;border:none;border-bottom:3px solid #C8963E;margin-bottom:16px;background:#0F4C45;color:#fff;">
+      <tr><td style="border:none;padding:16px 20px;">
+        <div style="font-size:11pt;color:#FDE68A;">${esc(s.ministry||'وزارة التعليم')} / ${esc(s.admin||'الإدارة التعليمية')}</div>
+        <div style="font-size:18pt;font-weight:bold;margin:4px 0;">${esc(s.name||'المنصة الموحدة للاعتماد المدرسي')}</div>
+        <div style="font-size:10.5pt;">مدير المدرسة: ${esc(s.principal||'—')} &nbsp;|&nbsp; العام: ${esc(s.year||'—')} &nbsp;|&nbsp; الجاهزية: ${st.readiness}% &nbsp;|&nbsp; المرفقات: ${st.attachmentsCount}</div>
+      </td>${logoHtml?`<td style="border:none;padding:12px;text-align:left;width:110px;">${logoHtml}</td>`:''}</tr>
+    </table>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:10.5pt;">
+      <tr style="background:#0F4C45;color:#fff;"><th style="border:1px solid #B6CBC5;padding:6px;">المجال</th><th style="border:1px solid #B6CBC5;padding:6px;">الوزن</th><th style="border:1px solid #B6CBC5;padding:6px;">المؤشرات</th><th style="border:1px solid #B6CBC5;padding:6px;">مكتمل</th><th style="border:1px solid #B6CBC5;padding:6px;">الجاهزية %</th><th style="border:1px solid #B6CBC5;padding:6px;">القوة %</th></tr>
+      ${st.domainStats.map(d=>`<tr><td style="border:1px solid #CBD9D5;padding:6px;font-weight:bold;">${esc(d.name)}</td><td style="border:1px solid #CBD9D5;padding:6px;text-align:center;">${Math.round(d.weight*100)}%</td><td style="border:1px solid #CBD9D5;padding:6px;text-align:center;">${d.count}</td><td style="border:1px solid #CBD9D5;padding:6px;text-align:center;">${d.completed}</td><td style="border:1px solid #CBD9D5;padding:6px;text-align:center;">${d.readiness}%</td><td style="border:1px solid #CBD9D5;padding:6px;text-align:center;">${d.avgStrength}%</td></tr>`).join('')}
+    </table>
+    ${getActiveIndicators().map(ind => `<div style="border:1px solid #CBD9D5;border-right:4px solid ${DOMAIN_META[ind.domain]?.color||'#0F4C45'};padding:10px;margin-bottom:10px;page-break-inside:avoid;">
+      <div style="font-size:11pt;font-weight:bold;color:#0F3D37;">(${esc(ind.code)}) ${esc(ind.text)}</div>
+      <div style="font-size:9pt;color:#465B57;margin:4px 0;">${esc(ind.domain)} | ${esc(ind.standard)} | الحالة: ${esc(ind.status)} | الذاتي: ${ind.self_eval??'—'} | الخارجي: ${ind.external_eval??'—'}</div>
+      ${(ind.evidences||[]).map(ev=>`<div style="font-size:9.5pt;border-top:1px dashed #DCE6E3;padding-top:4px;margin-top:4px;"><strong>شاهد:</strong> ${esc(ev.title)} (${calcRubricTotal(ev.rubric)}%) ${(ev.attachments||[]).length?` | مرفقات: ${ev.attachments.map(a=>esc(a.name)).join('، ')}`:''} ${ev.impact?`<br><strong>الأثر:</strong> ${esc(ev.impact)}`:''}</div>`).join('')}
+    </div>`).join('')}
+    <div style="margin-top:20px;padding:10px 14px;background:#0F4C45;color:#FDE68A;border-top:2px solid #C8963E;text-align:center;font-weight:bold;font-size:10.5pt;">${AUTHOR_CREDIT}</div>
+  </div>`;
+}
+
+function exportWord() {
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>@page{size:A4 portrait;margin:1.5cm}body{font-family:'Calibri',Arial,sans-serif;direction:rtl}</style></head><body>${buildReportHTMLBody()}</body></html>`;
+  downloadBlob('\ufeff'+html, `دليل_الاعتماد_${(state.school.name||'نموذج_موحد').replace(/\s+/g,'_')}.doc`, 'application/msword;charset=utf-8');
+  toast('تم تصدير ملف Word بنجاح');
+}
+function exportSingleIndicatorWord(code) {
+  const ind = state.indicators.find(i => i.code === code); if (!ind) return;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:'Calibri',Arial,sans-serif;direction:rtl}</style></head><body>
+    <div style="background:#0F4C45;color:#fff;padding:14px;border-bottom:3px solid #C8963E;"><h2>${esc(state.school.name||'المدرسة')} — مؤشر (${esc(ind.code)})</h2><p>${esc(ind.text)}</p></div>
+    ${(ind.evidences||[]).map((e,idx)=>`<div style="border:1px solid #ccc;padding:10px;margin:10px 0;"><h3>شاهد (${idx+1}): ${esc(e.title)}</h3><p><strong>الهدف:</strong> ${esc(e.goal)}</p><p><strong>الإجراء:</strong> ${esc(e.procedure)}</p><p><strong>الأثر:</strong> ${esc(e.impact)}</p><p><strong>التوصيات:</strong> ${esc(e.recommendations)}</p><p><strong>المرفقات:</strong> ${(e.attachments||[]).map(a=>esc(a.name)).join('، ') || '—'}</p></div>`).join('')}
+    <div style="margin-top:20px;text-align:center;font-weight:bold;color:#0F4C45;border-top:2px solid #C8963E;padding-top:8px;">${AUTHOR_CREDIT}</div>
+  </body></html>`;
+  downloadBlob('\ufeff'+html, `شاهد_${ind.code}.doc`, 'application/msword;charset=utf-8');
+  toast(`تم تصدير ${ind.code} إلى Word`);
+}
+function exportTemplateWord(tplId) {
+  const tpl = UNIFIED_TEMPLATES.find(t => t.id === tplId); if (!tpl) return;
+  const draft = state.templateDrafts[tplId] || {};
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:'Calibri',Arial,sans-serif;direction:rtl}</style></head><body>
+    <div style="background:#0F4C45;color:#fff;padding:14px;border-bottom:3px solid #C8963E;"><h2>${esc(state.school.name||'المدرسة')} — ${esc(tpl.title)}</h2></div>
+    <table style="width:100%;border-collapse:collapse;margin-top:14px;">${tpl.fields.map((lbl,i)=>`<tr><th style="border:1px solid #ccc;padding:8px;background:#EDF4F2;width:30%;">${i+1}. ${esc(lbl)}</th><td style="border:1px solid #ccc;padding:8px;">${esc(draft[i]||'').replace(/\n/g,'<br>')}</td></tr>`).join('')}</table>
+    <div style="margin-top:20px;text-align:center;font-weight:bold;color:#0F4C45;border-top:2px solid #C8963E;padding-top:8px;">${AUTHOR_CREDIT}</div>
+  </body></html>`;
+  downloadBlob('\ufeff'+html, `${tpl.title.replace(/[\s/]+/g,'_')}.doc`, 'application/msword;charset=utf-8');
+}
+function printTemplatePDF(tplId) {
+  const tpl = UNIFIED_TEMPLATES.find(t => t.id === tplId); if (!tpl) return;
+  const draft = state.templateDrafts[tplId] || {};
+  document.getElementById('print-report-container').innerHTML = `<div style="padding:10px;"><div style="background:#0F4C45;color:#fff;padding:14px;border-bottom:3px solid #C8963E;margin-bottom:14px;" class="print-badge"><h2>${esc(state.school.name||'المدرسة')} — ${esc(tpl.title)}</h2></div><table>${tpl.fields.map((lbl,i)=>`<tr><th style="width:30%;">${i+1}. ${esc(lbl)}</th><td>${esc(draft[i]||'').replace(/\n/g,'<br>')}</td></tr>`).join('')}</table><div style="margin-top:18px;text-align:center;font-weight:bold;color:#0F4C45;border-top:2px solid #C8963E;padding-top:8px;">${AUTHOR_CREDIT}</div></div>`;
+  window.print();
+}
+function exportPDF() {
+  document.getElementById('print-report-container').innerHTML = buildReportHTMLBody();
+  toast('اختر «حفظ بتنسيق PDF» من نافذة الطباعة');
+  setTimeout(() => window.print(), 250);
+}
+function downloadFullSitePackage() {
+  const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  downloadBlob(fullHtml, 'حزمة_منصة_الاعتماد_المدرسي_الهيئة_الملكية.html', 'text/html;charset=utf-8');
+  toast('تم تحميل حزمة المنصة الكاملة — يمكنك فتحها مباشرة أو رفعها على أي استضافة');
+}
+
+function exportHTMLReport() {
+  const doc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${esc(state.school.name||'الاعتماد المدرسي')}</title><style>*{font-family:'Calibri','Segoe UI',Tahoma,Arial,sans-serif;box-sizing:border-box}body{background:#F4F7F6;margin:0;padding:20px}.wrap{max-width:1100px;margin:0 auto;background:#fff;padding:26px;border-radius:16px}</style></head><body><div class="wrap">${buildReportHTMLBody()}</div></body></html>`;
+  downloadBlob(doc, `تقرير_الاعتماد_${(state.school.name||'نموذج_موحد').replace(/\s+/g,'_')}.html`, 'text/html;charset=utf-8');
+  toast('تم تصدير تقرير HTML');
+}
+function exportBackupJSON() {
+  downloadBlob(JSON.stringify(state, null, 2), `نسخة_اعتماد_${(state.school.name||'نموذج_موحد').replace(/\s+/g,'_')}.json`, 'application/json;charset=utf-8');
+}
+async function importBackupJSON(file) {
+  if (!file || isReadonly) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || !Array.isArray(parsed.indicators)) throw new Error();
+    state = { ...createBlankState(), ...parsed }; saveState(); switchView('dashboard'); toast('تمت الاستعادة بنجاح');
+  } catch (e) { toast('ملف JSON غير صالح', 'error'); }
+}
+function resetAllData() {
+  if (isReadonly) return;
+  const root = document.getElementById('modal-root'); root.classList.remove('hidden');
+  root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-panel max-w-md p-6 text-center"><h3 class="font-bold text-lg mb-2">تفريغ جميع البيانات؟</h3><p class="text-sm text-[#5B6E6B] mb-5">سيتم مسح البيانات المحفوظة لهذه المدرسة والعودة للنسخة المفرغة.</p><div class="flex justify-center gap-2"><button onclick="closeModal()" class="btn-soft">إلغاء</button><button onclick="state=createBlankState();saveState();closeModal();switchView('dashboard');toast('تم تفريغ البيانات');" class="btn-primary" style="background:#DC2626">تأكيد</button></div></div></div>`;
+}
+
+// ==================== MOBILE SIDEBAR & INIT ====================
+function openMobileSidebar() { document.getElementById('sidebar').classList.remove('translate-x-full'); document.getElementById('sidebar-overlay').classList.remove('hidden'); }
+function closeMobileSidebar() { document.getElementById('sidebar').classList.add('translate-x-full'); document.getElementById('sidebar-overlay').classList.add('hidden'); }
+document.getElementById('btn-mobile-menu')?.addEventListener('click', openMobileSidebar);
+document.getElementById('btn-close-sidebar')?.addEventListener('click', closeMobileSidebar);
+document.getElementById('sidebar-overlay')?.addEventListener('click', closeMobileSidebar);
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
+    e.preventDefault(); if (state.activeView !== 'indicators') switchView('indicators');
+    setTimeout(() => document.getElementById('ind-search-input')?.focus(), 100);
+  }
+  if (e.key === 'Escape' && !document.getElementById('modal-root').classList.contains('hidden')) closeModal();
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyReadonlyClass();
+  switchView(state.activeView || 'dashboard');
+});
+</script>
+</body>
+</html>
